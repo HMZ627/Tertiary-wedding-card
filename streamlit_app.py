@@ -111,7 +111,7 @@ html_content = """
         /* --- Shared Responsive Layout Variables --- */
         :root {
             --lamp-w: min(460px, 38vw);
-            --png2-w: min(900px, 58vw); /* 2.5x larger scale */
+            --png2-w: min(360px, 27vw);
         }
 
         /* --- Primary Background: Warm Luminous Marigold --- */
@@ -136,7 +136,7 @@ html_content = """
                 radial-gradient(circle at 50% 30%, rgba(255, 224, 122, 0.85) 0%, rgba(247, 183, 49, 0.45) 55%, rgba(204, 122, 0, 0.65) 100%);
         }
 
-        /* --- Secondary Background: Darker, Richer Dull Green --- */
+        /* --- Secondary Background: Earthy Dull Green --- */
         #secondary-theme-backdrop {
             position: fixed;
             inset: 0;
@@ -253,6 +253,10 @@ html_content = """
             z-index: 25;
             pointer-events: none;
         }
+        .gold-section-divider.top-divider {
+            bottom: auto;
+            top: 0;
+        }
         .gold-section-divider::before {
             content: '❖';
             position: absolute;
@@ -263,7 +267,7 @@ html_content = """
             font-size: 22px;
             line-height: 1;
             text-shadow: 0 0 10px #d4af37, 0 0 16px rgba(255, 244, 184, 0.95);
-            background: rgba(26, 16, 8, 0.6);
+            background: rgba(30, 20, 10, 0.45);
             border-radius: 50%;
             padding: 2px 7px;
         }
@@ -276,7 +280,8 @@ html_content = """
             transition: color 0.9s ease-in-out;
         }
         body.on-secondary-theme .part1-container,
-        body.on-secondary-theme .hadith-trans {
+        body.on-secondary-theme .hadith-trans,
+        body.on-secondary-theme .of-ellipsis {
             color: #f4ece0;
         }
         body.on-secondary-theme .hadith-arabic {
@@ -355,10 +360,9 @@ html_content = """
 
         /* =========================================================
            SECTION 1: MEHNDI INVITE
-           - Glowing White Inviting Text + Glowing Rose-Red Invitation Phrase
-           - MEHNDI Centerpiece in Cinzel Decorative
-           - oillamp.png: Right-aligned, occupying 30% area of mobile screen
-           - Curtains Spread Wide Across Mobile to Draped Behind Text
+           - Text with Crisp Black Outlines
+           - oillamp.png Right
+           - 50% Mobile Width for Mehndi Curtains
            ========================================================= */
         #sec-mehndi-invite {
             align-items: flex-start;
@@ -366,7 +370,6 @@ html_content = """
             padding-right: 0;
         }
 
-        /* Seamlessly Feathered Marigold Blend Shield */
         #mehndi-marigold-shield {
             position: absolute;
             left: 0;
@@ -391,7 +394,7 @@ html_content = """
             inset: 0;
             width: 100%;
             height: 100%;
-            z-index: 15; /* Sits behind text (z: 18) */
+            z-index: 15;
             pointer-events: none;
         }
 
@@ -413,40 +416,42 @@ html_content = """
             width: 100%;
             text-align: center;
         }
-
-        /* Glowing White Inviting Text */
         .sub-header-text {
             font-size: 1.55rem;
             line-height: 1.75;
             position: relative;
-            color: #ffffff;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 20px rgba(255, 255, 255, 0.65), 0 2px 4px rgba(0, 0, 0, 0.35);
+            color: #3b1f0b;
+            /* Black Outline on Inviting Section Text */
+            text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 0px 1px 0 #000, 0px -1px 0 #000, 1px 0px 0 #000, -1px 0px 0 #000;
         }
-        /* Glowing Rose Red Invitation Phrase */
-        .cordially-inviting-glow {
-            color: #ff033e !important;
+        .word-cordially {
+            color: #4ade80;
             font-weight: 700;
             font-style: italic;
-            text-shadow: 0 0 14px rgba(255, 3, 62, 0.95), 0 0 28px rgba(255, 3, 62, 0.75), 0 0 42px rgba(255, 3, 62, 0.45);
         }
-
+        .word-invited {
+            color: #ff3366;
+            font-weight: 700;
+            font-style: italic;
+        }
         .mehndi-title {
             display: block;
             font-family: 'Cinzel Decorative', 'Berkshire Swash', cursive, serif;
             font-weight: 900;
             font-size: clamp(2.6rem, 7.0vw, 4.8rem);
-            color: #0a4d29;
+            color: #10b981;
             letter-spacing: 6px;
             margin: 16px 0 10px 0;
             line-height: 1.15;
-            text-shadow: 0 3px 18px rgba(255, 240, 175, 0.85), 0 2px 6px rgba(10, 77, 41, 0.35);
+            /* Black Outline on MEHNDI */
+            text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 0px 2px 0 #000, 0px -2px 0 #000, 2px 0px 0 #000, -2px 0px 0 #000, 0 3px 18px rgba(255, 240, 175, 0.85);
         }
         .of-ellipsis {
             display: block;
             font-size: 1.7rem;
             font-style: italic;
             color: #ffffff;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 20px rgba(255, 255, 255, 0.65), 0 2px 4px rgba(0, 0, 0, 0.35);
+            text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
         }
 
         /* --- Detailed Blooming Garden Sequence --- */
@@ -480,7 +485,6 @@ html_content = """
         @keyframes continuousBloom { 0% { transform: scale(1) rotate(-3deg); } 100% { transform: scale(1.08) rotate(3deg); } }
         @keyframes hoverfly { 0% { transform: translateY(0) translateX(0) rotate(-10deg); } 100% { transform: translateY(-15px) translateX(15px) rotate(15deg); } }
 
-        /* oillamp.png: Right-aligned, right-most part stays anchored & seen at the right screen edge */
         .oillamp-wrap {
             position: absolute;
             right: 0;
@@ -498,10 +502,9 @@ html_content = """
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: right center; /* Right-most edge is locked & always visible */
+            object-position: right center;
         }
 
-        /* PNG1.png: Slides in from LEFT side with dynamic rotating tilt entrance! */
         .png1-invite-wrap {
             position: absolute;
             left: 0;
@@ -525,7 +528,6 @@ html_content = """
             color: #fdf5e6;
         }
 
-        /* Section 2: Bride's Name Only + Previous Card Pictures */
         .couple-stage-layout {
             width: 100%;
             display: flex;
@@ -611,7 +613,7 @@ html_content = """
             background: rgba(13, 25, 12, 0.55);
         }
 
-        /* Section 3: Looking Forward (All 10 Names) */
+        /* --- Looking Forward Section --- */
         .looking-forward-box {
             max-width: 760px;
             margin: 0 auto;
@@ -638,15 +640,13 @@ html_content = """
         }
 
         /* =========================================================
-           SECTION 4: MEHNDI SCHEDULE (PNG2.png 2.5x LARGER Left + Table Right)
+           SECTION 4: MEHNDI SCHEDULE
            ========================================================= */
         #sec-schedule {
             align-items: flex-end;
             padding-left: 0;
             padding-right: 6vw;
         }
-
-        /* Seamlessly Feathered Dark Green Blend Shield */
         #schedule-dullgreen-shield {
             position: absolute;
             right: 0;
@@ -670,8 +670,6 @@ html_content = """
         body.on-secondary-theme #schedule-dullgreen-shield {
             opacity: 1;
         }
-
-        /* 2.5x Larger PNG2.png Container */
         .png2-schedule-wrap {
             position: absolute;
             left: 0;
@@ -690,7 +688,6 @@ html_content = """
             object-fit: contain;
             object-position: left center;
         }
-
         .schedule-box {
             position: relative;
             z-index: 18;
@@ -837,28 +834,18 @@ html_content = """
            ========================================= */
         @media (max-width: 960px) {
             :root {
-                --lamp-w: 48vw; /* Container width */
-                --png2-w: 92vw; /* 2.5x larger scale on mobile */
+                --lamp-w: 50vw;
+                --png2-w: 92vw;
             }
             #sec-mehndi-invite {
                 padding-left: 6vw;
             }
-            /* Seamlessly covers left portion of oillamp so exactly 30vw (30%) of rightmost lamp stays visible */
             #mehndi-marigold-shield {
-                width: calc(100% - 30vw);
-                -webkit-mask-image: linear-gradient(to right, black calc(100% - 50px), transparent 100%);
-                mask-image: linear-gradient(to right, black calc(100% - 50px), transparent 100%);
+                width: calc(100% - var(--lamp-w) * 0.625);
             }
             .mehndi-left-col {
-                width: 64vw;
+                width: 50vw;
                 margin-bottom: 16vh;
-            }
-            .oillamp-wrap {
-                right: 0;
-                width: 48vw; /* 48vw wide, right aligned, so 18vw is under the 70vw shield, 30vw is visible */
-            }
-            .oillamp-wrap .couple-photo {
-                object-position: right center; /* Rightmost edge is always seen */
             }
             .png1-invite-wrap {
                 top: auto;
@@ -909,7 +896,7 @@ html_content = """
         @media (max-width: 768px) {
             .snap-section { padding: 4vh 22px; }
             #sec-mehndi-invite { padding: 4vh 0 4vh 6vw; }
-            #sec-schedule { padding: 4vh 4vw; }
+            #sec-schedule { padding: 4vh 3.5vw 4vh 0; }
 
             .bismillah, .type-fade, .hadith-box, .looking-forward-box, .schedule-box, .rsvp-box, .footer-text {
                 filter: blur(5px);
@@ -925,7 +912,7 @@ html_content = """
 
             .type-fade { font-size: 1.35rem !important; margin-bottom: 4.5vh; }
             .hadith-trans { font-size: 1.15rem; }
-            .sub-header-text { font-size: 1.05rem; line-height: 1.55; }
+            .sub-header-text { font-size: 1.02rem; line-height: 1.5; }
             .mehndi-title { font-size: clamp(2.0rem, 8.5vw, 2.7rem); letter-spacing: 3px; margin: 12px 0 6px 0; }
             .of-ellipsis { font-size: 1.15rem; }
             .garden-container { gap: 18px; height: 82px; margin-top: 14px; }
@@ -1005,12 +992,12 @@ html_content = """
 
         @media (max-width: 480px) {
             .type-fade { font-size: 1.2rem !important; }
-            .sub-header-text { font-size: 0.96rem; }
+            .sub-header-text { font-size: 0.94rem; }
             .mehndi-title { font-size: 1.85rem; letter-spacing: 2px; }
             .garden-container { gap: 14px; height: 74px; }
             .flower { font-size: 2.8rem; }
             .butterfly { font-size: 1.5rem; }
-            .png1-invite-wrap { width: 40vw; }
+            .png1-invite-wrap { width: 38vw; }
             .couple-photo-wrap { width: min(195px, 52vw); }
             .couple-photo-wrap-2 { width: min(155px, 40vw); }
             .looking-forward-box {
@@ -1071,17 +1058,17 @@ html_content = """
                <div class="gold-section-divider"></div>
            </section>
 
-           <!-- SECTION 1: Mehndi Invite (Glowing White Text + Glowing Rose-Red Phrase + Curtains Spread Wide Behind Text + oillamp in 30% Right Area) -->
+           <!-- SECTION 1: Mehndi Invite (Left Text + Left WebGL Silky Curtains + PNG1 Left + Oillamp Full Right Behind Feathered Shield) -->
            <section id="sec-mehndi-invite" class="snap-section">
-               <!-- oillamp.png in 30% right area, sliding out rightward from behind marigold shield -->
+               <!-- oillamp.png covering whole right side, sliding out rightward from behind feathered marigold shield -->
                <div id="oillamp-wrap" class="oillamp-wrap">
                    __OIL_LAMP_HTML__
                </div>
 
-               <!-- Seamlessly Feathered Marigold Shield covering left of oillamp.png -->
+               <!-- Seamlessly Feathered Marigold Shield covering left of oillamp.png without any box edges -->
                <div id="mehndi-marigold-shield"></div>
 
-               <!-- Silky Curtains Spreading 72% Wide on Mobile to Draped Behind Text -->
+               <!-- Left-Side Only Un-Interactive WebGL Silky Curtains (Orange, Yellow, Purple & Green) -->
                <canvas id="mehndi-curtains-canvas"></canvas>
 
                <!-- PNG1.png sliding in from LEFT side with dynamic rotating tilt entrance -->
@@ -1089,11 +1076,11 @@ html_content = """
                    __PNG1_HTML__
                </div>
 
-               <!-- Left-side Glowing Invitation Text (sits proudly in front of curtains) -->
+               <!-- Left-side Invitation Text (never overlaps oillamp.png) -->
                <div class="mehndi-left-col obs ink-trigger">
                    <div class="ink-spread-anim">
                        <div class="sub-header-text">
-                           You are <span class="cordially-inviting-glow">cordially invited</span> to the event of
+                           You are <span class="word-cordially">cordially</span> <span class="word-invited">invited</span> to the event of
                            <span class="mehndi-title">MEHNDI</span>
                            <span class="of-ellipsis">of...</span>
                        </div>
@@ -1187,6 +1174,8 @@ html_content = """
        <div id="part2-section">
            <!-- SECTION 2: Bride's Name Only + Previous Card Pictures (couple2.png Left 60deg & couple.png Right) + Pop-Up -->
            <section id="sec-bride" class="snap-section">
+               <div class="gold-section-divider top-divider"></div>
+
                <div id="couple-stage-wrap" class="couple-stage-layout">
                    <div id="couple-details" class="couple-details obs">
                        <div class="couple-name-big">Ms. Rimsha Fatima</div>
@@ -1246,7 +1235,7 @@ html_content = """
                                    <td><b>MEHNDI</b></td>
                                    <td>Thursday, 24th December 2026</td>
                                    <td>06:00 PM onwards</td>
-                                   <td>459/R block, Farid Town, Sahiwal</td>
+                                   <td>Farid Town, Sahiwal</td>
                                </tr>
                            </tbody>
                        </table>
@@ -1590,104 +1579,9 @@ html_content = """
             document.fonts.ready.then(fitBismillah);
         }
 
-        function applyGoldBorderToImage(imgId, allowEdgeToEdgeCover) {
-            const img = document.getElementById(imgId);
-            if (!img || img.dataset.goldBorderApplied) return;
-
-            function process() {
-                if (img.dataset.goldBorderApplied) return;
-                const origW = img.naturalWidth;
-                const origH = img.naturalHeight;
-                if (!origW || !origH) return;
-
-                if (allowEdgeToEdgeCover) {
-                    const testCanvas = document.createElement('canvas');
-                    testCanvas.width = 4; testCanvas.height = 4;
-                    const tCtx = testCanvas.getContext('2d');
-                    tCtx.drawImage(img, 0, 0, 4, 4);
-                    const px = tCtx.getImageData(0, 0, 1, 1).data;
-                    if (px[3] > 235) {
-                        img.dataset.goldBorderApplied = '1';
-                        return;
-                    }
-                }
-
-                const maxCanvasW = 720;
-                const downScale = origW > maxCanvasW ? (maxCanvasW / origW) : 1;
-                const w = Math.round(origW * downScale);
-                const h = Math.round(origH * downScale);
-
-                const pad = 26;
-                const cw = w + pad * 2;
-                const ch = h + pad * 2;
-
-                const goldSil = document.createElement('canvas');
-                goldSil.width = cw;
-                goldSil.height = ch;
-                const gsCtx = goldSil.getContext('2d');
-                gsCtx.drawImage(img, pad, pad, w, h);
-                gsCtx.globalCompositeOperation = 'source-in';
-
-                const grad = gsCtx.createLinearGradient(0, 0, cw, ch);
-                grad.addColorStop(0.0, '#fff9d6');
-                grad.addColorStop(0.28, '#e6be4c');
-                grad.addColorStop(0.55, '#fff0b3');
-                grad.addColorStop(0.80, '#a8791a');
-                grad.addColorStop(1.0, '#ffe680');
-                gsCtx.fillStyle = grad;
-                gsCtx.fillRect(0, 0, cw, ch);
-
-                const out = document.createElement('canvas');
-                out.width = cw;
-                out.height = ch;
-                const oCtx = out.getContext('2d');
-
-                const borderPx = Math.max(1.6, (w / 360) * 1.65);
-                const steps = 28;
-
-                oCtx.save();
-                oCtx.shadowColor = 'rgba(0, 0, 0, 0.52)';
-                oCtx.shadowBlur = Math.max(8, (w / 360) * 14);
-                oCtx.shadowOffsetX = -Math.round((w / 360) * 5);
-                oCtx.shadowOffsetY = Math.round((w / 360) * 10);
-                oCtx.drawImage(img, pad, pad, w, h);
-                oCtx.restore();
-
-                oCtx.save();
-                oCtx.shadowColor = 'rgba(255, 240, 178, 0.45)';
-                oCtx.shadowBlur = Math.max(3, (w / 360) * 4);
-                for (let i = 0; i < steps; i++) {
-                    const ang = (i * Math.PI * 2) / steps;
-                    oCtx.drawImage(goldSil, Math.cos(ang) * borderPx, Math.sin(ang) * borderPx);
-                }
-                oCtx.restore();
-
-                for (let i = 0; i < steps; i++) {
-                    const ang = (i * Math.PI * 2) / steps;
-                    oCtx.drawImage(goldSil, Math.cos(ang) * (borderPx * 0.65), Math.sin(ang) * (borderPx * 0.65));
-                }
-
-                oCtx.drawImage(img, pad, pad, w, h);
-
-                img.dataset.goldBorderApplied = '1';
-                img.src = out.toDataURL('image/png');
-            }
-
-            if (img.complete && img.naturalWidth > 0) {
-                process();
-            } else {
-                img.addEventListener('load', process, { once: true });
-            }
-        }
-        applyGoldBorderToImage('oillamp-img', true);
-        applyGoldBorderToImage('png1-img', false);
-        applyGoldBorderToImage('couple2-img', false);
-        applyGoldBorderToImage('couple-img', false);
-        applyGoldBorderToImage('png2-img', false);
-
         // ============================================================
         // 3. LEFT-SIDE UN-INTERACTIVE WEBGEL SILKY MEHNDI CURTAINS
-        //    (Spreads Across 72% Width on Mobile to Draped Behind Text!)
+        //    (Spreads Across 50% Width on Mobile to Draped Behind Text!)
         // ============================================================
         const mehndiSecEl = document.getElementById('sec-mehndi-invite');
         const mehndiCurtainCanvas = document.getElementById('mehndi-curtains-canvas');
@@ -1772,7 +1666,7 @@ html_content = """
                                  + broadSheen * sheenCol
                                  + rimSheen * (sheenCol * 0.9)
                                  + sharpSpec * specCol
-                                 + max(0.0, ridge) * 0.03 * sheenCol;
+                                 + max(0.0, ridge) * 0.04 * sheenCol;
 
                     vec3 finalCol = silkCol * vLight * weave;
                     gl_FragColor = vec4(clamp(finalCol, 0.0, 1.0), u_alpha);
@@ -1827,11 +1721,11 @@ html_content = """
             mGl.enableVertexAttribArray(maUv);
             mGl.enableVertexAttribArray(maMeta);
             mGl.vertexAttribPointer(maPos, 2, mGl.FLOAT, false, 24, 0);
-            mGl.vertexAttribPointer(maUv, 2, mGl.FLOAT, false, 24, 8);
-            mGl.vertexAttribPointer(maMeta, 2, mGl.FLOAT, false, 24, 16);
+            mGl.vertexAttribPointer(aUv, 2, mGl.FLOAT, false, 24, 8);
+            mGl.vertexAttribPointer(aMeta, 2, mGl.FLOAT, false, 24, 16);
 
             mGl.enable(mGl.BLEND);
-            mGl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            mGl.blendFunc(mGl.SRC_ALPHA, mGl.ONE_MINUS_SRC_ALPHA);
 
             mGlState = {
                 M_COLS, M_ROWS, mVertexData,
@@ -1875,9 +1769,9 @@ html_content = """
                 return;
             }
 
-            // Spread wide on mobile (72% screen width) to draped gracefully behind text!
-            const totalBandW = mcW <= 768 ? mcW * 0.72 : mcW * 0.28;
-            const stripW = (totalBandW / 4) * 1.15;
+            // Limited to 50% width on mobile (mcW * 0.50)
+            const totalBandW = mcW <= 768 ? mcW * 0.50 : mcW * 0.145;
+            const stripW = (totalBandW / 4) * 1.16;
 
             if (mGlState) {
                 const { M_COLS, M_ROWS, mVertexData, indexCount, uTime, uAlpha } = mGlState;
@@ -2207,7 +2101,7 @@ html_content = """
         }
 
         // ============================================================
-        // 5. LOCKED SINGLE-SCROLL + DYNAMIC ROTATING IMAGES & CURTAINS
+        // 5. LOCKED SINGLE-SCROLL + SYNCHRONIZED SLOW EASE-IN-OUT IMAGES & CURTAINS
         // ============================================================
         const mainContent = document.getElementById('main-content');
         const part2Section = document.getElementById('part2-section');
@@ -2237,7 +2131,7 @@ html_content = """
                 oillampWrap.style.opacity = op1.toFixed(3);
                 oillampWrap.style.transform = `translate3d(${xLamp.toFixed(3)}%, 0, 0)`;
             }
-            // 2) PNG1.png slides in from LEFT with signature rotating tilt entry (-15deg -> +15deg)
+            // 2) PNG1.png slides in from LEFT with signature rotating tilt entrance like couple2.png (-15deg -> +15deg)
             if (png1Wrap) {
                 const xPng1 = -115 + c1 * (115 - 16);
                 const rotPng1 = -15 + c1 * 30;
