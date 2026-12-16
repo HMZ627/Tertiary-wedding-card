@@ -106,7 +106,7 @@ html_content = """
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Mehndi Invitation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@700&family=Berkshire+Swash&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:wght@700&family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         /* --- Shared Responsive Layout Variables --- */
         :root {
@@ -136,17 +136,17 @@ html_content = """
                 radial-gradient(circle at 50% 30%, rgba(255, 224, 122, 0.85) 0%, rgba(247, 183, 49, 0.45) 55%, rgba(204, 122, 0, 0.65) 100%);
         }
 
-        /* --- Secondary Background: Rich Darker Dull Green --- */
+        /* --- Secondary Background: Much Darker, Richer Green --- */
         #secondary-theme-backdrop {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
             opacity: 0;
-            background-color: #263622;
+            background-color: #0d190c;
             background-image:
-                radial-gradient(circle at 50% 28%, rgba(72, 96, 63, 0.52) 0%, transparent 60%),
-                radial-gradient(ellipse at center, rgba(38, 54, 34, 0.30) 30%, rgba(16, 26, 14, 0.86) 100%);
+                radial-gradient(circle at 50% 28%, rgba(35, 62, 30, 0.65) 0%, transparent 60%),
+                radial-gradient(ellipse at center, rgba(16, 32, 14, 0.40) 30%, rgba(6, 13, 5, 0.95) 100%);
             transition: opacity 1.3s ease-in-out;
             will-change: opacity;
         }
@@ -320,33 +320,34 @@ html_content = """
         /* =========================================================
            SECTION 1: MEHNDI INVITE
            - Left-Side Only Un-Interactive WebGL Silky Curtains (Orange, Yellow, Purple, Green)
-           - PNG1.png Sliding From Left Side
+           - PNG1.png Sliding From Left Side with Dynamic Tilt Entrance
            - Text Strictly on Left Side (Zero overlap with oillamp.png)
-           - oillamp.png Covering Whole Right Side Behind Marigold Shield
+           - oillamp.png Covering Whole Right Side Behind Seamless Feathered Shield
            ========================================================= */
         #sec-mehndi-invite {
             align-items: flex-start;
             padding-left: 16vw;
             padding-right: 0;
         }
-        /* Seamless Marigold Shield covering left 12.5% (10-15%) of oillamp.png on laptop */
+
+        /* Seamlessly Feathered Marigold Blend Shield (No box lines!) */
         #mehndi-marigold-shield {
             position: absolute;
             left: 0;
             top: 0;
             height: 100%;
-            width: calc(100% - var(--lamp-w) * 0.875);
+            width: calc(100% - var(--lamp-w) * 0.85);
             z-index: 14;
             pointer-events: none;
-            background-color: #f5a623;
-            background-image:
-                radial-gradient(circle at 50% 30%, rgba(255, 224, 122, 0.85) 0%, rgba(247, 183, 49, 0.45) 55%, rgba(204, 122, 0, 0.65) 100%);
-            background-size: 100vw 100vh;
-            background-position: left top;
-            transition: opacity 0.9s ease-in-out;
-        }
-        body.on-secondary-theme #mehndi-marigold-shield {
-            opacity: 0;
+            background: linear-gradient(to right,
+                #f5a623 0%,
+                #f5a623 calc(100% - 150px),
+                rgba(245, 166, 35, 0.85) calc(100% - 90px),
+                rgba(245, 166, 35, 0.3) calc(100% - 35px),
+                transparent 100%
+            );
+            -webkit-mask-image: linear-gradient(to right, black calc(100% - 150px), transparent 100%);
+            mask-image: linear-gradient(to right, black calc(100% - 150px), transparent 100%);
         }
 
         #mehndi-curtains-canvas {
@@ -394,13 +395,14 @@ html_content = """
         }
         .mehndi-title {
             display: block;
-            font-family: 'Berkshire Swash', cursive;
-            font-size: clamp(2.8rem, 7.2vw, 5.0rem);
-            color: #0d542f;
-            letter-spacing: 5px;
-            margin: 14px 0 8px 0;
-            line-height: 1.12;
-            text-shadow: 0 3px 16px rgba(255, 240, 175, 0.75), 0 2px 5px rgba(13, 84, 47, 0.25);
+            font-family: 'Cinzel Decorative', 'Berkshire Swash', cursive, serif;
+            font-weight: 900;
+            font-size: clamp(2.6rem, 7.0vw, 4.8rem);
+            color: #0a4d29;
+            letter-spacing: 6px;
+            margin: 16px 0 10px 0;
+            line-height: 1.15;
+            text-shadow: 0 3px 18px rgba(255, 240, 175, 0.85), 0 2px 6px rgba(10, 77, 41, 0.35);
         }
         .of-ellipsis {
             display: block;
@@ -441,7 +443,7 @@ html_content = """
         @keyframes continuousBloom { 0% { transform: scale(1) rotate(-3deg); } 100% { transform: scale(1.08) rotate(3deg); } }
         @keyframes hoverfly { 0% { transform: translateY(0) translateX(0) rotate(-10deg); } 100% { transform: translateY(-15px) translateX(15px) rotate(15deg); } }
 
-        /* oillamp.png: Covers the whole right side of the screen (z: 12), sliding rightward from center behind marigold shield */
+        /* oillamp.png: Covers whole right side, sliding rightward from center behind marigold shield */
         .oillamp-wrap {
             position: absolute;
             right: 0;
@@ -462,22 +464,22 @@ html_content = """
             object-position: center;
         }
 
-        /* PNG1.png: Shows up from the LEFT side of the screen (z: 16), overlapping curtains/background */
+        /* PNG1.png: Slides in from LEFT side with dynamic rotating tilt entrance! */
         .png1-invite-wrap {
             position: absolute;
             left: 0;
-            top: 54%;
-            width: min(260px, 20vw);
-            height: 390px;
+            top: 50%;
+            width: min(290px, 22vw);
+            height: 420px;
             z-index: 16;
             pointer-events: none;
             opacity: 0;
-            transform: translate3d(-105%, -50%, 0);
+            transform: translate3d(-115%, -50%, 0) rotate(-15deg);
             will-change: transform, opacity;
         }
 
         /* =========================================================
-           PART 2 SECTION (Darker Dull Green Secondary Theme)
+           PART 2 SECTION (Darker Green Secondary Theme)
            ========================================================= */
         #part2-section {
             position: relative;
@@ -517,13 +519,13 @@ html_content = """
             color: #fbe59c;
             line-height: 1.15;
             margin: 6px 0;
-            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.50);
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.60);
         }
         .couple-lineage {
             font-size: 1.38rem;
             color: #f4e8d3;
             margin-top: 6px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
         }
 
         .couple-photo-wrap-2 {
@@ -569,7 +571,7 @@ html_content = """
             line-height: 1.55;
             border-radius: 18px;
             border: 1.5px dashed rgba(245, 211, 118, 0.55);
-            background: rgba(16, 26, 14, 0.50);
+            background: rgba(13, 25, 12, 0.55);
         }
 
         /* Section 3: Looking Forward (All 10 Names) */
@@ -589,37 +591,42 @@ html_content = """
             font-size: clamp(2.4rem, 6vw, 3.1rem);
             color: #fbe59c;
             margin: 0 0 12px 0;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.40);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
         .looking-forward-name {
             font-weight: 600;
             color: #fff9ed;
             margin: 2px 0;
-            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.40);
         }
 
         /* =========================================================
-           SECTION 4: MEHNDI SCHEDULE (PNG2.png Left Behind Shield + Schedule Table Right!)
+           SECTION 4: MEHNDI SCHEDULE (PNG2.png Left Behind Feathered Shield + Schedule Table Right!)
            ========================================================= */
         #sec-schedule {
             align-items: flex-end;
             padding-left: 0;
             padding-right: 6vw;
         }
+
+        /* Seamlessly Feathered Dark Green Blend Shield */
         #schedule-dullgreen-shield {
             position: absolute;
             right: 0;
             top: 0;
             height: 100%;
-            width: calc(100% - var(--png2-w) * 0.875);
+            width: calc(100% - var(--png2-w) * 0.85);
             z-index: 14;
             pointer-events: none;
-            background-color: #263622;
-            background-image:
-                radial-gradient(circle at 50% 28%, rgba(72, 96, 63, 0.52) 0%, transparent 60%),
-                radial-gradient(ellipse at center, rgba(38, 54, 34, 0.30) 30%, rgba(16, 26, 14, 0.86) 100%);
-            background-size: 100vw 100vh;
-            background-position: right top;
+            background: linear-gradient(to left,
+                #0d190c 0%,
+                #0d190c calc(100% - 150px),
+                rgba(13, 25, 12, 0.85) calc(100% - 90px),
+                rgba(13, 25, 12, 0.3) calc(100% - 35px),
+                transparent 100%
+            );
+            -webkit-mask-image: linear-gradient(to left, black calc(100% - 150px), transparent 100%);
+            mask-image: linear-gradient(to left, black calc(100% - 150px), transparent 100%);
             opacity: 0;
             transition: opacity 1.3s ease-in-out;
         }
@@ -635,7 +642,7 @@ html_content = """
             z-index: 12;
             pointer-events: none;
             opacity: 0;
-            transform: translate3d(100%, -50%, 0);
+            transform: translate3d(100%, -50%, 0) rotate(12deg);
             will-change: transform, opacity;
         }
         .schedule-box {
@@ -646,11 +653,11 @@ html_content = """
             margin-left: auto;
             opacity: 0; filter: blur(12px); transform: translateY(28px);
             transition: opacity 1.15s ease-out, filter 1.15s ease-out, transform 1.15s ease-out;
-            background: rgba(14, 24, 12, 0.58);
+            background: rgba(10, 20, 9, 0.68);
             padding: 26px 24px 30px 24px;
             border-radius: 15px;
             border: 2px dashed rgba(245, 211, 118, 0.65);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
             box-sizing: border-box;
         }
         .table-slide-bar {
@@ -672,7 +679,7 @@ html_content = """
             height: 44px;
             border-radius: 50%;
             border: 1.5px solid #f5d376;
-            background: rgba(22, 34, 19, 0.9);
+            background: rgba(16, 32, 14, 0.95);
             color: #fbe59c;
             font-size: 1.2rem;
             line-height: 1;
@@ -737,7 +744,7 @@ html_content = """
             font-size: 2.5rem;
             color: #f5d376;
             margin: 16px 0 6px 0;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.40);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
         }
         .rsvp-detail {
             font-weight: 600;
@@ -760,7 +767,7 @@ html_content = """
             font-weight: bold;
             max-width: 750px;
             margin: 0 auto;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.40);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
 
         /* --- Interactive Trigger Class (for Garden SVGs) --- */
@@ -791,7 +798,6 @@ html_content = """
                 padding-left: 11vw;
             }
             #mehndi-marigold-shield {
-                /* Covers 37.5% (35-40%) of oillamp.png from its left side on mobile */
                 width: calc(100% - var(--lamp-w) * 0.625);
             }
             .mehndi-left-col {
@@ -802,7 +808,7 @@ html_content = """
                 top: auto;
                 bottom: 1.5vh;
                 left: 0;
-                width: 38vw;
+                width: 42vw;
                 height: auto;
                 aspect-ratio: 3 / 4;
             }
@@ -833,7 +839,6 @@ html_content = """
                 padding-right: 4vw;
             }
             #schedule-dullgreen-shield {
-                /* Covers 37.5% (35-40%) of PNG2.png from its right side on mobile */
                 width: calc(100% - var(--png2-w) * 0.625);
             }
             .png2-schedule-wrap {
@@ -865,7 +870,7 @@ html_content = """
             .type-fade { font-size: 1.35rem !important; margin-bottom: 4.5vh; }
             .hadith-trans { font-size: 1.15rem; }
             .sub-header-text { font-size: 1.02rem; line-height: 1.5; }
-            .mehndi-title { font-size: clamp(2.0rem, 9vw, 2.8rem); letter-spacing: 2px; margin: 10px 0 6px 0; }
+            .mehndi-title { font-size: clamp(2.0rem, 8.5vw, 2.7rem); letter-spacing: 3px; margin: 12px 0 6px 0; }
             .of-ellipsis { font-size: 1.1rem; }
             .garden-container { gap: 18px; height: 82px; margin-top: 14px; }
             .flower { font-size: 3.2rem; }
@@ -882,7 +887,7 @@ html_content = """
                 line-height: 1.52;
             }
 
-            /* --- DEDICATED MOBILE SCHEDULE UI (Stacked Top-to-Bottom on Right Side, Zero Overlap!) --- */
+            /* --- DEDICATED MOBILE SCHEDULE UI --- */
             .schedule-box {
                 padding: 16px 12px;
             }
@@ -945,11 +950,11 @@ html_content = """
         @media (max-width: 480px) {
             .type-fade { font-size: 1.2rem !important; }
             .sub-header-text { font-size: 0.94rem; }
-            .mehndi-title { font-size: 1.9rem; letter-spacing: 1.5px; }
+            .mehndi-title { font-size: 1.85rem; letter-spacing: 2px; }
             .garden-container { gap: 14px; height: 74px; }
             .flower { font-size: 2.8rem; }
             .butterfly { font-size: 1.5rem; }
-            .png1-invite-wrap { width: 35vw; }
+            .png1-invite-wrap { width: 38vw; }
             .couple-photo-wrap { width: min(195px, 52vw); }
             .couple-photo-wrap-2 { width: min(155px, 40vw); }
             .looking-forward-box {
@@ -1015,13 +1020,13 @@ html_content = """
                    __OIL_LAMP_HTML__
                </div>
 
-               <!-- Seamless Marigold Shield covering left 10-15% (laptop) / 35-40% (mobile) of oillamp.png -->
+               <!-- Seamlessly Feathered Marigold Shield covering left of oillamp.png without any box edges -->
                <div id="mehndi-marigold-shield"></div>
 
                <!-- Left-Side Only Un-Interactive WebGL Silky Curtains (Orange, Yellow, Purple & Green) -->
                <canvas id="mehndi-curtains-canvas"></canvas>
 
-               <!-- PNG1.png sliding in from LEFT side -->
+               <!-- PNG1.png sliding in from LEFT side with dynamic rotating tilt entrance -->
                <div id="png1-wrap" class="png1-invite-wrap">
                    __PNG1_HTML__
                </div>
@@ -1118,7 +1123,7 @@ html_content = """
            </section>
        </div>
 
-       <!-- PART 2: Darker Dull Green Secondary Theme -->
+       <!-- PART 2: Much Darker Green Secondary Theme -->
        <div id="part2-section">
            <!-- SECTION 2: Bride's Name Only + Previous Card Pictures (couple2.png Left 60deg & couple.png Right) + Pop-Up -->
            <section id="sec-bride" class="snap-section">
@@ -1153,11 +1158,12 @@ html_content = """
                </div>
            </section>
 
-           <!-- SECTION 4: Mehndi Schedule (PNG2.png Left Behind Shield + Schedule Table Right!) -->
+           <!-- SECTION 4: Mehndi Schedule (PNG2.png Left Behind Feathered Shield + Schedule Table Right!) -->
            <section id="sec-schedule" class="snap-section">
                <div id="png2-wrap" class="png2-schedule-wrap">
                    __PNG2_HTML__
                </div>
+               <!-- Seamlessly Feathered Dark Green Shield (No box lines!) -->
                <div id="schedule-dullgreen-shield"></div>
 
                <div class="schedule-box obs fade-up">
@@ -1204,7 +1210,7 @@ html_content = """
 
     <script>
         // ============================================================
-        // 0. SHARED FLAGS & CONSTANTS (Initialized first to prevent TDZ errors)
+        // 0. SHARED FLAGS & CONSTANTS
         // ============================================================
         const isMobile = window.innerWidth <= 768;
         let cW = 0, cH = 0, cDpr = 1;
@@ -1528,7 +1534,6 @@ html_content = """
                 const origH = img.naturalHeight;
                 if (!origW || !origH) return;
 
-                // If image is an opaque rectangular full-bleed panel (like oillamp covering whole right side), skip padding so it fills edge-to-edge cleanly
                 if (allowEdgeToEdgeCover) {
                     const testCanvas = document.createElement('canvas');
                     testCanvas.width = 4; testCanvas.height = 4;
@@ -1616,7 +1621,7 @@ html_content = """
 
         // ============================================================
         // 3. LEFT-SIDE ONLY UN-INTERACTIVE WEBGEL SILKY MEHNDI CURTAINS
-        //    (Same Silk Texture as Starting Curtains: Orange, Yellow, Purple & Green)
+        //    (Same Silk Shader Math as Starting Curtains: Orange, Yellow, Purple, Green)
         // ============================================================
         const mehndiSecEl = document.getElementById('sec-mehndi-invite');
         const mehndiCurtainCanvas = document.getElementById('mehndi-curtains-canvas');
@@ -1652,7 +1657,6 @@ html_content = """
                     float stripIdx = v_meta.x;
                     float ease = v_meta.y;
 
-                    // Same silky pleat math as starting red curtains!
                     float foldPhase = u * 2.5 * 6.2831853
                                     + sin(v * 3.4 - u_time * 1.35 + stripIdx * 1.1) * 0.45
                                     + ease * 1.6 * u;
@@ -1752,7 +1756,7 @@ html_content = """
 
             const mIbo = mGl.createBuffer();
             mGl.bindBuffer(mGl.ELEMENT_ARRAY_BUFFER, mIbo);
-            mGl.bufferData(mGl.ELEMENT_ARRAY_BUFFER, new Uint16Array(mIndices), mGl.STATIC_DRAW);
+            mGl.bufferData(mGl.ELEMENT_ARRAY_BUFFER, new Uint16Array(mIndices), gl.STATIC_DRAW);
 
             const maPos = mGl.getAttribLocation(mProg, 'a_pos');
             const maUv = mGl.getAttribLocation(mProg, 'a_uv');
@@ -1809,7 +1813,6 @@ html_content = """
                 return;
             }
 
-            // Left-side only curtains: Orange, Yellow, Purple, Green
             const totalBandW = mcW <= 768 ? mcW * 0.105 : mcW * 0.145;
             const stripW = (totalBandW / 4) * 1.16;
 
@@ -2141,7 +2144,7 @@ html_content = """
         }
 
         // ============================================================
-        // 5. LOCKED SINGLE-SCROLL + SYNCHRONIZED SLOW EASE-IN-OUT IMAGES & CURTAINS
+        // 5. LOCKED SINGLE-SCROLL + DYNAMIC ROTATING IMAGES & CURTAINS
         // ============================================================
         const mainContent = document.getElementById('main-content');
         const part2Section = document.getElementById('part2-section');
@@ -2163,7 +2166,7 @@ html_content = """
             const isSmall = window.innerWidth <= 960;
 
             // Section 1:
-            // 1) oillamp.png slides rightward OUT from center behind marigold shield (-100% -> 0%)
+            // 1) oillamp.png slides out from behind the feathered marigold shield (-100% -> 0%)
             const c1 = clamp01(p1);
             const op1 = clamp01(c1 * 1.35);
             if (oillampWrap) {
@@ -2171,16 +2174,17 @@ html_content = """
                 oillampWrap.style.opacity = op1.toFixed(3);
                 oillampWrap.style.transform = `translate3d(${xLamp.toFixed(3)}%, 0, 0)`;
             }
-            // 2) PNG1.png slides in from LEFT side (-105% -> -16%)
+            // 2) PNG1.png slides in from LEFT with signature rotating tilt entry like couple2.png (-15deg -> +15deg)
             if (png1Wrap) {
-                const xPng1 = -105 + c1 * (105 - 16);
+                const xPng1 = -115 + c1 * (115 - 16);
+                const rotPng1 = -15 + c1 * 30;
                 png1Wrap.style.opacity = op1.toFixed(3);
                 png1Wrap.style.transform = isSmall
-                    ? `translate3d(${xPng1.toFixed(3)}%, 0, 0)`
-                    : `translate3d(${xPng1.toFixed(3)}%, -50%, 0)`;
+                    ? `translate3d(${xPng1.toFixed(3)}%, 0, 0) rotate(${rotPng1.toFixed(2)}deg)`
+                    : `translate3d(${xPng1.toFixed(3)}%, -50%, 0) rotate(${rotPng1.toFixed(2)}deg)`;
             }
 
-            // Section 2 (Bride reveal — previous card's couple2.png & couple.png):
+            // Section 2 (Bride reveal — couple2.png & couple.png):
             const c2 = clamp01(p2);
             const op2 = clamp01(c2 * 1.35);
             if (couple2Wrap) {
@@ -2200,13 +2204,14 @@ html_content = """
             }
 
             // Section 4 (Mehndi Schedule):
-            // PNG2.png slides leftward OUT from center behind dark green shield (100% -> 0%)
+            // PNG2.png slides out from behind feathered green shield with soft tilt (100% -> 0%)
             const c3 = clamp01(p3);
             const op3 = clamp01(c3 * 1.35);
             if (png2Wrap) {
                 const xPng2 = 100 - c3 * 100;
+                const rotPng2 = 12 - c3 * 12;
                 png2Wrap.style.opacity = op3.toFixed(3);
-                png2Wrap.style.transform = `translate3d(${xPng2.toFixed(3)}%, -50%, 0)`;
+                png2Wrap.style.transform = `translate3d(${xPng2.toFixed(3)}%, -50%, 0) rotate(${rotPng2.toFixed(2)}deg)`;
             }
         }
 
@@ -2344,7 +2349,7 @@ html_content = """
         });
 
         // ============================================================
-        // 6. DARKER DULL GREEN SECONDARY THEME TRANSITION + POP-UP TRIGGER
+        // 6. DARKER GREEN SECONDARY THEME TRANSITION + POP-UP TRIGGER
         // ============================================================
         function setSecondaryThemeActive(isActive) {
             if (isActive) {
@@ -2479,7 +2484,7 @@ html_content = """
                 }
             }
 
-            // 3. Behind-Names Explosion Bird Flock (Champagne gold/cream on Dark Green)
+            // 3. Behind-Names Explosion Bird Flock
             if (explosionBirds.length > 0) {
                 midCtx.clearRect(0, 0, dW, dH);
                 midCtx.strokeStyle = '#f5deb3';
@@ -2660,7 +2665,9 @@ html_content = """
                 } else {
                     if (el.classList.contains('fade-up')) { el.classList.remove('visible-up'); }
                     if (el.classList.contains('ink-trigger')) { el.classList.remove('visible-ink'); }
-                    if (el.classList.contains('type-fade')) { el.classList.remove('visible-fade'); }
+                    if (el.classList.contains('type-fade')) {
+                        el.classList.remove('visible-fade');
+                    }
                     if (el.id === 'couple-details') {
                         el.classList.remove('couple-revealed');
                     }
