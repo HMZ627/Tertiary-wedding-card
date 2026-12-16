@@ -231,6 +231,43 @@ html_content = """
             overflow: hidden;
         }
 
+        /* =========================================================
+           GOLDEN HORIZONTAL SECTION DIVIDERS
+           ========================================================= */
+        .gold-section-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(212, 175, 55, 0.25) 6%, 
+                #d4af37 25%, 
+                #fff4b8 50%, 
+                #d4af37 75%, 
+                rgba(212, 175, 55, 0.25) 94%, 
+                transparent 100%
+            );
+            box-shadow: 0 0 12px rgba(245, 211, 118, 0.65), 0 1px 2px rgba(0, 0, 0, 0.35);
+            z-index: 25;
+            pointer-events: none;
+        }
+        .gold-section-divider::before {
+            content: '❖';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff4b8;
+            font-size: 15px;
+            line-height: 1;
+            text-shadow: 0 0 8px #d4af37, 0 0 14px rgba(255, 244, 184, 0.9);
+            background: rgba(30, 20, 10, 0.45);
+            border-radius: 50%;
+            padding: 2px 5px;
+        }
+
         /* --- Part 1 Container (Marigold Primary Background) --- */
         .part1-container {
             position: relative;
@@ -330,7 +367,7 @@ html_content = """
             padding-right: 0;
         }
 
-        /* Seamlessly Feathered Marigold Blend Shield (No box lines!) */
+        /* Seamlessly Feathered Marigold Blend Shield */
         #mehndi-marigold-shield {
             position: absolute;
             left: 0;
@@ -1011,11 +1048,13 @@ html_content = """
                    <div class="hadith-arabic">النِّكَاحُ مِنْ سُنَّتِي</div>
                    <div class="hadith-trans">"Nikah is my Sunnah" — (Sahih Muslim)</div>
                </div>
+
+               <div class="gold-section-divider"></div>
            </section>
 
-           <!-- SECTION 1: Mehndi Invite (Left Text + Left WebGL Silky Curtains + PNG1 Left + Oillamp Full Right Behind Shield) -->
+           <!-- SECTION 1: Mehndi Invite (Left Text + Left WebGL Silky Curtains + PNG1 Left + Oillamp Full Right Behind Feathered Shield) -->
            <section id="sec-mehndi-invite" class="snap-section">
-               <!-- oillamp.png covering whole right side, sliding out rightward from behind marigold shield -->
+               <!-- oillamp.png covering whole right side, sliding out rightward from behind feathered marigold shield -->
                <div id="oillamp-wrap" class="oillamp-wrap">
                    __OIL_LAMP_HTML__
                </div>
@@ -1120,6 +1159,8 @@ html_content = """
                        </div>
                    </div>
                </div>
+
+               <div class="gold-section-divider"></div>
            </section>
        </div>
 
@@ -1139,6 +1180,8 @@ html_content = """
                <div id="couple-photo-wrap" class="couple-photo-wrap">
                    __COUPLE_HTML__
                </div>
+
+               <div class="gold-section-divider"></div>
            </section>
 
            <!-- SECTION 3: Looking Forward -->
@@ -1156,6 +1199,8 @@ html_content = """
                    <div class="looking-forward-name">Aam</div>
                    <div class="looking-forward-name">and All czns</div>
                </div>
+
+               <div class="gold-section-divider"></div>
            </section>
 
            <!-- SECTION 4: Mehndi Schedule (PNG2.png Left Behind Feathered Shield + Schedule Table Right!) -->
@@ -1163,7 +1208,7 @@ html_content = """
                <div id="png2-wrap" class="png2-schedule-wrap">
                    __PNG2_HTML__
                </div>
-               <!-- Seamlessly Feathered Dark Green Shield (No box lines!) -->
+               <!-- Seamlessly Feathered Dark Green Shield -->
                <div id="schedule-dullgreen-shield"></div>
 
                <div class="schedule-box obs fade-up">
@@ -1181,13 +1226,15 @@ html_content = """
                                <tr>
                                    <td><b>MEHNDI</b></td>
                                    <td>Thursday, 24th December 2026</td>
-                                   <td>07:00 PM onwards</td>
+                                   <td>06:00 PM onwards</td>
                                    <td>Farid Town, Sahiwal</td>
                                </tr>
                            </tbody>
                        </table>
                    </div>
                </div>
+
+               <div class="gold-section-divider"></div>
            </section>
 
            <!-- SECTION 5: RSVP Page + Footer Quote -->
@@ -1621,7 +1668,7 @@ html_content = """
 
         // ============================================================
         // 3. LEFT-SIDE ONLY UN-INTERACTIVE WEBGEL SILKY MEHNDI CURTAINS
-        //    (Same Silk Shader Math as Starting Curtains: Orange, Yellow, Purple, Green)
+        //    (Orange, Yellow, Purple & Green)
         // ============================================================
         const mehndiSecEl = document.getElementById('sec-mehndi-invite');
         const mehndiCurtainCanvas = document.getElementById('mehndi-curtains-canvas');
@@ -1680,25 +1727,21 @@ html_content = """
                     vec3 specCol;
 
                     if (stripIdx < 0.5) {
-                        // 0: Orange Silk
                         baseCol   = vec3(0.76, 0.25, 0.04);
                         shadowCol = vec3(0.46, 0.16, 0.03);
                         sheenCol  = vec3(0.24, 0.16, 0.06);
                         specCol   = vec3(0.32, 0.25, 0.16);
                     } else if (stripIdx < 1.5) {
-                        // 1: Yellow Silk
                         baseCol   = vec3(0.80, 0.58, 0.04);
                         shadowCol = vec3(0.44, 0.32, 0.03);
                         sheenCol  = vec3(0.20, 0.20, 0.08);
                         specCol   = vec3(0.28, 0.28, 0.20);
                     } else if (stripIdx < 2.5) {
-                        // 2: Purple Silk
                         baseCol   = vec3(0.38, 0.08, 0.44);
                         shadowCol = vec3(0.25, 0.06, 0.30);
                         sheenCol  = vec3(0.26, 0.10, 0.30);
                         specCol   = vec3(0.36, 0.22, 0.40);
                     } else {
-                        // 3: Green Silk
                         baseCol   = vec3(0.09, 0.38, 0.17);
                         shadowCol = vec3(0.07, 0.26, 0.12);
                         sheenCol  = vec3(0.12, 0.28, 0.16);
