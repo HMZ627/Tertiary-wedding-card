@@ -3,7 +3,6 @@ import os
 import streamlit as st
 import streamlit.components.v1 as components
 
-
 # Configure the page setting
 st.set_page_config(
     page_title="Mehndi Invitation - Ms. Rimsha Fatima",
@@ -72,12 +71,12 @@ oil_lamp_html = load_image_html(
     ["oillamp", "Oillamp"],
     "oillamp-img",
     "Mehndi Oil Lamp",
-    "Upload transparent <b>oillamp.png</b><br>to your GitHub repo root"
+    "Upload <b>oillamp.png</b><br>to your GitHub repo root"
 )
 png1_html = load_image_html(
     ["PNG1", "png1", "PG1", "pg1"],
     "png1-img",
-    "Mehndi Right Overlap Decor",
+    "Mehndi Left Decor",
     "Upload transparent <b>PNG1.png</b><br>(or PG1.png) to repo root"
 )
 couple2_html = load_image_html(
@@ -111,7 +110,7 @@ html_content = """
     <style>
         /* --- Shared Responsive Layout Variables --- */
         :root {
-            --lamp-w: min(370px, 28vw);
+            --lamp-w: min(460px, 38vw);
             --png2-w: min(360px, 27vw);
         }
 
@@ -137,17 +136,17 @@ html_content = """
                 radial-gradient(circle at 50% 30%, rgba(255, 224, 122, 0.85) 0%, rgba(247, 183, 49, 0.45) 55%, rgba(204, 122, 0, 0.65) 100%);
         }
 
-        /* --- Secondary Background: Earthy Dull Green --- */
+        /* --- Secondary Background: Rich Darker Dull Green --- */
         #secondary-theme-backdrop {
             position: fixed;
             inset: 0;
             z-index: 0;
             pointer-events: none;
             opacity: 0;
-            background-color: #4f6246;
+            background-color: #263622;
             background-image:
-                radial-gradient(circle at 50% 28%, rgba(122, 146, 110, 0.55) 0%, transparent 60%),
-                radial-gradient(ellipse at center, rgba(79, 98, 70, 0.25) 30%, rgba(44, 58, 39, 0.78) 100%);
+                radial-gradient(circle at 50% 28%, rgba(72, 96, 63, 0.52) 0%, transparent 60%),
+                radial-gradient(ellipse at center, rgba(38, 54, 34, 0.30) 30%, rgba(16, 26, 14, 0.86) 100%);
             transition: opacity 1.3s ease-in-out;
             will-change: opacity;
         }
@@ -319,14 +318,18 @@ html_content = """
         }
 
         /* =========================================================
-           SECTION 1: MEHNDI INVITE (Text Left + Oillamp Behind Marigold Shield + PNG1 Overlapping Right!)
+           SECTION 1: MEHNDI INVITE
+           - Left-Side Only Un-Interactive WebGL Silky Curtains (Orange, Yellow, Purple, Green)
+           - PNG1.png Sliding From Left Side
+           - Text Strictly on Left Side (Zero overlap with oillamp.png)
+           - oillamp.png Covering Whole Right Side Behind Marigold Shield
            ========================================================= */
         #sec-mehndi-invite {
             align-items: flex-start;
             padding-left: 16vw;
             padding-right: 0;
         }
-        /* Seamless Marigold Cover Shield covering left 12.5% of oillamp.png on laptop */
+        /* Seamless Marigold Shield covering left 12.5% (10-15%) of oillamp.png on laptop */
         #mehndi-marigold-shield {
             position: absolute;
             left: 0;
@@ -359,7 +362,7 @@ html_content = """
             position: relative;
             z-index: 18;
             width: calc(100vw - var(--lamp-w) - 18vw);
-            max-width: 620px;
+            max-width: 560px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -374,7 +377,7 @@ html_content = """
             text-align: center;
         }
         .sub-header-text {
-            font-size: 1.6rem;
+            font-size: 1.55rem;
             line-height: 1.75;
             position: relative;
             color: #3b1f0b;
@@ -392,7 +395,7 @@ html_content = """
         .mehndi-title {
             display: block;
             font-family: 'Berkshire Swash', cursive;
-            font-size: clamp(2.8rem, 7.5vw, 5.2rem);
+            font-size: clamp(2.8rem, 7.2vw, 5.0rem);
             color: #0d542f;
             letter-spacing: 5px;
             margin: 14px 0 8px 0;
@@ -408,10 +411,10 @@ html_content = """
         }
 
         /* --- Detailed Blooming Garden Sequence --- */
-        .garden-container { display: flex; justify-content: center; gap: 80px; margin-top: 24px; height: 120px; }
+        .garden-container { display: flex; justify-content: center; gap: 76px; margin-top: 24px; height: 120px; }
         .plant { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-        .flower { font-size: 5rem; display: flex; align-items: center; justify-content: center; }
-        .butterfly { font-size: 2.6rem; position: absolute; bottom: 20px; opacity: 0; transition: bottom 1.5s ease-in-out, opacity 1.5s ease-in-out; z-index: 10; }
+        .flower { font-size: 4.8rem; display: flex; align-items: center; justify-content: center; }
+        .butterfly { font-size: 2.5rem; position: absolute; bottom: 20px; opacity: 0; transition: bottom 1.5s ease-in-out, opacity 1.5s ease-in-out; z-index: 10; }
 
         .visible-ink .ink-spread-anim { opacity: 1; clip-path: circle(150% at center); filter: blur(0px); }
         .visible-ink .butterfly { bottom: 90px; opacity: 1; transition-delay: 1.8s; animation: hoverfly 2.5s infinite ease-in-out alternate 3.3s; }
@@ -438,36 +441,43 @@ html_content = """
         @keyframes continuousBloom { 0% { transform: scale(1) rotate(-3deg); } 100% { transform: scale(1.08) rotate(3deg); } }
         @keyframes hoverfly { 0% { transform: translateY(0) translateX(0) rotate(-10deg); } 100% { transform: translateY(-15px) translateX(15px) rotate(15deg); } }
 
-        /* oillamp.png: In background (z: 12) behind shield (z: 14), sliding rightward from center! */
+        /* oillamp.png: Covers the whole right side of the screen (z: 12), sliding rightward from center behind marigold shield */
         .oillamp-wrap {
             position: absolute;
             right: 0;
-            top: 50%;
+            top: 0;
+            bottom: 0;
             width: var(--lamp-w);
-            height: 490px;
+            height: 100%;
             z-index: 12;
             pointer-events: none;
             opacity: 0;
-            transform: translate3d(-100%, -50%, 0);
+            transform: translate3d(-100%, 0, 0);
             will-change: transform, opacity;
         }
+        .oillamp-wrap .couple-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
 
-        /* PNG1.png: Overlaps oillamp.png (z: 16), sliding in from right side of screen! */
+        /* PNG1.png: Shows up from the LEFT side of the screen (z: 16), overlapping curtains/background */
         .png1-invite-wrap {
             position: absolute;
-            right: 0;
+            left: 0;
             top: 54%;
-            width: min(295px, 24vw);
-            height: 420px;
+            width: min(260px, 20vw);
+            height: 390px;
             z-index: 16;
             pointer-events: none;
             opacity: 0;
-            transform: translate3d(105%, -50%, 0);
+            transform: translate3d(-105%, -50%, 0);
             will-change: transform, opacity;
         }
 
         /* =========================================================
-           PART 2 SECTION (Dull Green Secondary Theme)
+           PART 2 SECTION (Darker Dull Green Secondary Theme)
            ========================================================= */
         #part2-section {
             position: relative;
@@ -476,7 +486,7 @@ html_content = """
             color: #fdf5e6;
         }
 
-        /* Section 2: Bride's Name Only + Previous Card's Pictures (couple2.png Left 60deg & couple.png Right) */
+        /* Section 2: Bride's Name Only + Previous Card Pictures (couple2.png Left 60deg & couple.png Right) */
         .couple-stage-layout {
             width: 100%;
             display: flex;
@@ -507,13 +517,13 @@ html_content = """
             color: #fbe59c;
             line-height: 1.15;
             margin: 6px 0;
-            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.50);
         }
         .couple-lineage {
             font-size: 1.38rem;
             color: #f4e8d3;
             margin-top: 6px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.40);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
 
         .couple-photo-wrap-2 {
@@ -559,7 +569,7 @@ html_content = """
             line-height: 1.55;
             border-radius: 18px;
             border: 1.5px dashed rgba(245, 211, 118, 0.55);
-            background: rgba(34, 48, 30, 0.42);
+            background: rgba(16, 26, 14, 0.50);
         }
 
         /* Section 3: Looking Forward (All 10 Names) */
@@ -579,13 +589,13 @@ html_content = """
             font-size: clamp(2.4rem, 6vw, 3.1rem);
             color: #fbe59c;
             margin: 0 0 12px 0;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.40);
         }
         .looking-forward-name {
             font-weight: 600;
             color: #fff9ed;
             margin: 2px 0;
-            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
         }
 
         /* =========================================================
@@ -604,10 +614,10 @@ html_content = """
             width: calc(100% - var(--png2-w) * 0.875);
             z-index: 14;
             pointer-events: none;
-            background-color: #4f6246;
+            background-color: #263622;
             background-image:
-                radial-gradient(circle at 50% 28%, rgba(122, 146, 110, 0.55) 0%, transparent 60%),
-                radial-gradient(ellipse at center, rgba(79, 98, 70, 0.25) 30%, rgba(44, 58, 39, 0.78) 100%);
+                radial-gradient(circle at 50% 28%, rgba(72, 96, 63, 0.52) 0%, transparent 60%),
+                radial-gradient(ellipse at center, rgba(38, 54, 34, 0.30) 30%, rgba(16, 26, 14, 0.86) 100%);
             background-size: 100vw 100vh;
             background-position: right top;
             opacity: 0;
@@ -636,11 +646,11 @@ html_content = """
             margin-left: auto;
             opacity: 0; filter: blur(12px); transform: translateY(28px);
             transition: opacity 1.15s ease-out, filter 1.15s ease-out, transform 1.15s ease-out;
-            background: rgba(28, 42, 24, 0.52);
+            background: rgba(14, 24, 12, 0.58);
             padding: 26px 24px 30px 24px;
             border-radius: 15px;
             border: 2px dashed rgba(245, 211, 118, 0.65);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
             box-sizing: border-box;
         }
         .table-slide-bar {
@@ -662,7 +672,7 @@ html_content = """
             height: 44px;
             border-radius: 50%;
             border: 1.5px solid #f5d376;
-            background: rgba(44, 58, 39, 0.9);
+            background: rgba(22, 34, 19, 0.9);
             color: #fbe59c;
             font-size: 1.2rem;
             line-height: 1;
@@ -727,7 +737,7 @@ html_content = """
             font-size: 2.5rem;
             color: #f5d376;
             margin: 16px 0 6px 0;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.40);
         }
         .rsvp-detail {
             font-weight: 600;
@@ -750,7 +760,7 @@ html_content = """
             font-weight: bold;
             max-width: 750px;
             margin: 0 auto;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.40);
         }
 
         /* --- Interactive Trigger Class (for Garden SVGs) --- */
@@ -774,28 +784,25 @@ html_content = """
            ========================================= */
         @media (max-width: 960px) {
             :root {
-                --lamp-w: 48vw;
+                --lamp-w: 50vw;
                 --png2-w: 46vw;
             }
             #sec-mehndi-invite {
                 padding-left: 11vw;
             }
             #mehndi-marigold-shield {
-                /* Covers 37.5% (within 35-40%) of oillamp.png from its left side on mobile */
+                /* Covers 37.5% (35-40%) of oillamp.png from its left side on mobile */
                 width: calc(100% - var(--lamp-w) * 0.625);
             }
             .mehndi-left-col {
                 width: calc(100vw - var(--lamp-w) - 12vw);
-            }
-            .oillamp-wrap {
-                height: auto;
-                aspect-ratio: 3 / 4;
+                margin-bottom: 16vh;
             }
             .png1-invite-wrap {
                 top: auto;
-                bottom: 2vh;
-                right: 0;
-                width: 42vw;
+                bottom: 1.5vh;
+                left: 0;
+                width: 38vw;
                 height: auto;
                 aspect-ratio: 3 / 4;
             }
@@ -826,7 +833,7 @@ html_content = """
                 padding-right: 4vw;
             }
             #schedule-dullgreen-shield {
-                /* Covers 37.5% (within 35-40%) of PNG2.png from its right side on mobile */
+                /* Covers 37.5% (35-40%) of PNG2.png from its right side on mobile */
                 width: calc(100% - var(--png2-w) * 0.625);
             }
             .png2-schedule-wrap {
@@ -857,13 +864,13 @@ html_content = """
 
             .type-fade { font-size: 1.35rem !important; margin-bottom: 4.5vh; }
             .hadith-trans { font-size: 1.15rem; }
-            .sub-header-text { font-size: 1.05rem; line-height: 1.55; }
-            .mehndi-title { font-size: clamp(2.1rem, 9.5vw, 3.0rem); letter-spacing: 2px; margin: 10px 0 6px 0; }
-            .of-ellipsis { font-size: 1.15rem; }
-            .garden-container { gap: 22px; height: 86px; margin-top: 14px; }
-            .flower { font-size: 3.4rem; }
-            .butterfly { font-size: 1.8rem; }
-            .visible-ink .butterfly { bottom: 65px; }
+            .sub-header-text { font-size: 1.02rem; line-height: 1.5; }
+            .mehndi-title { font-size: clamp(2.0rem, 9vw, 2.8rem); letter-spacing: 2px; margin: 10px 0 6px 0; }
+            .of-ellipsis { font-size: 1.1rem; }
+            .garden-container { gap: 18px; height: 82px; margin-top: 14px; }
+            .flower { font-size: 3.2rem; }
+            .butterfly { font-size: 1.7rem; }
+            .visible-ink .butterfly { bottom: 62px; }
 
             .couple-name-big { font-size: clamp(2.5rem, 9.5vw, 3.5rem); }
             .couple-lineage { font-size: 1.05rem; }
@@ -937,11 +944,12 @@ html_content = """
 
         @media (max-width: 480px) {
             .type-fade { font-size: 1.2rem !important; }
-            .sub-header-text { font-size: 0.96rem; }
-            .mehndi-title { font-size: 2.0rem; letter-spacing: 1.5px; }
-            .garden-container { gap: 16px; height: 78px; }
-            .flower { font-size: 3.0rem; }
-            .butterfly { font-size: 1.6rem; }
+            .sub-header-text { font-size: 0.94rem; }
+            .mehndi-title { font-size: 1.9rem; letter-spacing: 1.5px; }
+            .garden-container { gap: 14px; height: 74px; }
+            .flower { font-size: 2.8rem; }
+            .butterfly { font-size: 1.5rem; }
+            .png1-invite-wrap { width: 35vw; }
             .couple-photo-wrap { width: min(195px, 52vw); }
             .couple-photo-wrap-2 { width: min(155px, 40vw); }
             .looking-forward-box {
@@ -966,7 +974,7 @@ html_content = """
       </defs>
     </svg>
 
-    <!-- Primary Marigold Backdrop + Dull Green Secondary Theme Backdrop -->
+    <!-- Primary Marigold Backdrop + Darker Dull Green Secondary Theme Backdrop -->
     <div id="primary-theme-backdrop"></div>
     <div id="secondary-theme-backdrop"></div>
 
@@ -1000,9 +1008,9 @@ html_content = """
                </div>
            </section>
 
-           <!-- SECTION 1: Mehndi Invite (Left Text + Marigold Shield + Oillamp Sliding Right + PNG1 Overlapping + Multi-Color Silky Curtains) -->
+           <!-- SECTION 1: Mehndi Invite (Left Text + Left WebGL Silky Curtains + PNG1 Left + Oillamp Full Right Behind Shield) -->
            <section id="sec-mehndi-invite" class="snap-section">
-               <!-- oillamp.png in background, sliding out rightward from behind marigold shield -->
+               <!-- oillamp.png covering whole right side, sliding out rightward from behind marigold shield -->
                <div id="oillamp-wrap" class="oillamp-wrap">
                    __OIL_LAMP_HTML__
                </div>
@@ -1010,10 +1018,10 @@ html_content = """
                <!-- Seamless Marigold Shield covering left 10-15% (laptop) / 35-40% (mobile) of oillamp.png -->
                <div id="mehndi-marigold-shield"></div>
 
-               <!-- Yellow, Orange, Green & Dull Pink Interactive Silky Curtains -->
+               <!-- Left-Side Only Un-Interactive WebGL Silky Curtains (Orange, Yellow, Purple & Green) -->
                <canvas id="mehndi-curtains-canvas"></canvas>
 
-               <!-- PNG1.png sliding in from right side, overlapping oillamp.png -->
+               <!-- PNG1.png sliding in from LEFT side -->
                <div id="png1-wrap" class="png1-invite-wrap">
                    __PNG1_HTML__
                </div>
@@ -1110,7 +1118,7 @@ html_content = """
            </section>
        </div>
 
-       <!-- PART 2: Dull Green Secondary Theme -->
+       <!-- PART 2: Darker Dull Green Secondary Theme -->
        <div id="part2-section">
            <!-- SECTION 2: Bride's Name Only + Previous Card Pictures (couple2.png Left 60deg & couple.png Right) + Pop-Up -->
            <section id="sec-bride" class="snap-section">
@@ -1203,7 +1211,7 @@ html_content = """
         let isCurtainOpening = false;
         let isCurtainDone = false;
         let curtainOpenTime = 0;
-        let currentPhoto1P = 0; // Section 1: oillamp.png + PNG1.png + multi-color curtains
+        let currentPhoto1P = 0; // Section 1: oillamp.png + PNG1.png + Left Silk Curtains
         let currentPhoto2P = 0; // Section 2: couple2.png + couple.png
         let currentPhoto3P = 0; // Section 4: PNG2.png
 
@@ -1510,7 +1518,7 @@ html_content = """
             document.fonts.ready.then(fitBismillah);
         }
 
-        function applyGoldBorderToImage(imgId) {
+        function applyGoldBorderToImage(imgId, allowEdgeToEdgeCover) {
             const img = document.getElementById(imgId);
             if (!img || img.dataset.goldBorderApplied) return;
 
@@ -1519,6 +1527,19 @@ html_content = """
                 const origW = img.naturalWidth;
                 const origH = img.naturalHeight;
                 if (!origW || !origH) return;
+
+                // If image is an opaque rectangular full-bleed panel (like oillamp covering whole right side), skip padding so it fills edge-to-edge cleanly
+                if (allowEdgeToEdgeCover) {
+                    const testCanvas = document.createElement('canvas');
+                    testCanvas.width = 4; testCanvas.height = 4;
+                    const tCtx = testCanvas.getContext('2d');
+                    tCtx.drawImage(img, 0, 0, 4, 4);
+                    const px = tCtx.getImageData(0, 0, 1, 1).data;
+                    if (px[3] > 235) {
+                        img.dataset.goldBorderApplied = '1';
+                        return;
+                    }
+                }
 
                 const maxCanvasW = 720;
                 const downScale = origW > maxCanvasW ? (maxCanvasW / origW) : 1;
@@ -1587,47 +1608,180 @@ html_content = """
                 img.addEventListener('load', process, { once: true });
             }
         }
-        applyGoldBorderToImage('oillamp-img');
-        applyGoldBorderToImage('png1-img');
-        applyGoldBorderToImage('couple2-img');
-        applyGoldBorderToImage('couple-img');
-        applyGoldBorderToImage('png2-img');
+        applyGoldBorderToImage('oillamp-img', true);
+        applyGoldBorderToImage('png1-img', false);
+        applyGoldBorderToImage('couple2-img', false);
+        applyGoldBorderToImage('couple-img', false);
+        applyGoldBorderToImage('png2-img', false);
 
         // ============================================================
-        // 3. INTERACTIVE SILKY MEHNDI CURTAINS (Yellow, Orange, Green, Dull Pink)
+        // 3. LEFT-SIDE ONLY UN-INTERACTIVE WEBGEL SILKY MEHNDI CURTAINS
+        //    (Same Silk Texture as Starting Curtains: Orange, Yellow, Purple & Green)
         // ============================================================
         const mehndiSecEl = document.getElementById('sec-mehndi-invite');
         const mehndiCurtainCanvas = document.getElementById('mehndi-curtains-canvas');
-        const mcCtx = mehndiCurtainCanvas.getContext('2d');
         let mcW = 0, mcH = 0, mcDpr = 1;
 
-        const MEHNDI_STRIP_PALETTES = [
-            // Yellow (Marigold Silk)
-            { shadow: [138, 92, 0], mid: [228, 172, 22], sheen: [255, 228, 108], spec: [255, 248, 198] },
-            // Orange (Saffron Silk)
-            { shadow: [128, 40, 0], mid: [222, 92, 22], sheen: [255, 148, 72], spec: [255, 212, 168] },
-            // Green (Mehndi Emerald Silk)
-            { shadow: [14, 54, 28], mid: [36, 108, 60], sheen: [78, 172, 108], spec: [164, 228, 182] },
-            // Dull Pink (Dusty Rose Silk)
-            { shadow: [108, 48, 58], mid: [188, 108, 120], sheen: [228, 158, 168], spec: [248, 210, 216] }
-        ];
+        const mGl = mehndiCurtainCanvas.getContext('webgl', { alpha: true, antialias: true })
+                 || mehndiCurtainCanvas.getContext('experimental-webgl', { alpha: true, antialias: true });
 
-        const MEHNDI_ROWS = 16;
-        const mehndiStrips = [];
-        for (let side = 0; side < 2; side++) {
-            for (let k = 0; k < 4; k++) {
-                mehndiStrips.push({
-                    side,
-                    idx: k,
-                    pal: MEHNDI_STRIP_PALETTES[k],
-                    heightFrac: 0.96 - k * 0.055,
-                    dropDelay: k * 0.075,
-                    disp: new Float32Array(MEHNDI_ROWS + 1),
-                    vel: new Float32Array(MEHNDI_ROWS + 1),
-                    phase: side * 2.1 + k * 1.3
-                });
+        let mGlState = null;
+        if (mGl) {
+            const mVs = `
+                attribute vec2 a_pos;
+                attribute vec2 a_uv;
+                attribute vec2 a_meta;
+                varying vec2 v_uv;
+                varying vec2 v_meta;
+                void main() {
+                    gl_Position = vec4(a_pos, 0.0, 1.0);
+                    v_uv = a_uv;
+                    v_meta = a_meta;
+                }
+            `;
+            const mFs = `
+                precision mediump float;
+                varying vec2 v_uv;
+                varying vec2 v_meta;
+                uniform float u_time;
+                uniform float u_alpha;
+
+                void main() {
+                    float u = clamp(v_uv.x, 0.0, 1.0);
+                    float v = clamp(v_uv.y, 0.0, 1.0);
+                    float stripIdx = v_meta.x;
+                    float ease = v_meta.y;
+
+                    // Same silky pleat math as starting red curtains!
+                    float foldPhase = u * 2.5 * 6.2831853
+                                    + sin(v * 3.4 - u_time * 1.35 + stripIdx * 1.1) * 0.45
+                                    + ease * 1.6 * u;
+
+                    float slope = cos(foldPhase);
+                    float ridge = sin(foldPhase);
+
+                    float stageGlow = 0.85 + 0.20 * exp(-pow((v - 0.36) * 1.8, 2.0));
+                    float hemShadow = 1.0 - 0.20 * pow(v, 1.8);
+                    float vLight = stageGlow * hemShadow;
+
+                    float sharpSpec = pow(max(0.0, slope), 6.5);
+                    float broadSheen = pow(max(0.0, slope), 2.0);
+                    float rimSheen = pow(1.0 - abs(slope), 3.0) * 0.20;
+                    float valleyShadow = pow(max(0.0, -slope), 1.45);
+                    float weave = 0.975 + 0.025 * sin(u * 240.0 + v * 65.0) * sin(v * 300.0);
+
+                    vec3 baseCol;
+                    vec3 shadowCol;
+                    vec3 sheenCol;
+                    vec3 specCol;
+
+                    if (stripIdx < 0.5) {
+                        // 0: Orange Silk
+                        baseCol   = vec3(0.76, 0.25, 0.04);
+                        shadowCol = vec3(0.46, 0.16, 0.03);
+                        sheenCol  = vec3(0.24, 0.16, 0.06);
+                        specCol   = vec3(0.32, 0.25, 0.16);
+                    } else if (stripIdx < 1.5) {
+                        // 1: Yellow Silk
+                        baseCol   = vec3(0.80, 0.58, 0.04);
+                        shadowCol = vec3(0.44, 0.32, 0.03);
+                        sheenCol  = vec3(0.20, 0.20, 0.08);
+                        specCol   = vec3(0.28, 0.28, 0.20);
+                    } else if (stripIdx < 2.5) {
+                        // 2: Purple Silk
+                        baseCol   = vec3(0.38, 0.08, 0.44);
+                        shadowCol = vec3(0.25, 0.06, 0.30);
+                        sheenCol  = vec3(0.26, 0.10, 0.30);
+                        specCol   = vec3(0.36, 0.22, 0.40);
+                    } else {
+                        // 3: Green Silk
+                        baseCol   = vec3(0.09, 0.38, 0.17);
+                        shadowCol = vec3(0.07, 0.26, 0.12);
+                        sheenCol  = vec3(0.12, 0.28, 0.16);
+                        specCol   = vec3(0.24, 0.38, 0.26);
+                    }
+
+                    vec3 silkCol = baseCol
+                                 - valleyShadow * shadowCol
+                                 + broadSheen * sheenCol
+                                 + rimSheen * (sheenCol * 0.9)
+                                 + sharpSpec * specCol
+                                 + max(0.0, ridge) * 0.03 * sheenCol;
+
+                    vec3 finalCol = silkCol * vLight * weave;
+                    gl_FragColor = vec4(clamp(finalCol, 0.0, 1.0), u_alpha);
+                }
+            `;
+
+            function mCompile(type, src) {
+                const s = mGl.createShader(type);
+                mGl.shaderSource(s, src);
+                mGl.compileShader(s);
+                return s;
             }
+
+            const mProg = mGl.createProgram();
+            mGl.attachShader(mProg, mCompile(mGl.VERTEX_SHADER, mVs));
+            mGl.attachShader(mProg, mCompile(mGl.FRAGMENT_SHADER, mFs));
+            mGl.linkProgram(mProg);
+            mGl.useProgram(mProg);
+
+            const M_COLS = 12;
+            const M_ROWS = 22;
+            const mVertsPerStrip = (M_COLS + 1) * (M_ROWS + 1);
+            const mTotalVerts = mVertsPerStrip * 4;
+            const mVertexData = new Float32Array(mTotalVerts * 6);
+
+            const mIndices = [];
+            for (let k = 0; k < 4; k++) {
+                const base = k * mVertsPerStrip;
+                for (let i = 0; i < M_COLS; i++) {
+                    for (let j = 0; j < M_ROWS; j++) {
+                        const v00 = base + i * (M_ROWS + 1) + j;
+                        const v10 = base + (i + 1) * (M_ROWS + 1) + j;
+                        const v01 = v00 + 1;
+                        const v11 = v10 + 1;
+                        mIndices.push(v00, v10, v11, v00, v11, v01);
+                    }
+                }
+            }
+
+            const mVbo = mGl.createBuffer();
+            mGl.bindBuffer(mGl.ARRAY_BUFFER, mVbo);
+            mGl.bufferData(mGl.ARRAY_BUFFER, mVertexData.byteLength, mGl.DYNAMIC_DRAW);
+
+            const mIbo = mGl.createBuffer();
+            mGl.bindBuffer(mGl.ELEMENT_ARRAY_BUFFER, mIbo);
+            mGl.bufferData(mGl.ELEMENT_ARRAY_BUFFER, new Uint16Array(mIndices), mGl.STATIC_DRAW);
+
+            const maPos = mGl.getAttribLocation(mProg, 'a_pos');
+            const maUv = mGl.getAttribLocation(mProg, 'a_uv');
+            const maMeta = mGl.getAttribLocation(mProg, 'a_meta');
+            mGl.enableVertexAttribArray(maPos);
+            mGl.enableVertexAttribArray(maUv);
+            mGl.enableVertexAttribArray(maMeta);
+            mGl.vertexAttribPointer(maPos, 2, mGl.FLOAT, false, 24, 0);
+            mGl.vertexAttribPointer(maUv, 2, mGl.FLOAT, false, 24, 8);
+            mGl.vertexAttribPointer(maMeta, 2, mGl.FLOAT, false, 24, 16);
+
+            mGl.enable(mGl.BLEND);
+            mGl.blendFunc(mGl.SRC_ALPHA, mGl.ONE_MINUS_SRC_ALPHA);
+
+            mGlState = {
+                M_COLS, M_ROWS, mVertexData,
+                indexCount: mIndices.length,
+                uTime: mGl.getUniformLocation(mProg, 'u_time'),
+                uAlpha: mGl.getUniformLocation(mProg, 'u_alpha')
+            };
         }
+
+        const mCtx2D = !mGlState ? mehndiCurtainCanvas.getContext('2d') : null;
+        const MEHNDI_2D_PAL = [
+            { s: [128, 40, 0],  m: [220, 88, 18],  h: [255, 162, 86], p: [255, 218, 174] }, // Orange
+            { s: [138, 92, 0],  m: [228, 172, 22], h: [255, 228, 108], p: [255, 248, 198] }, // Yellow
+            { s: [64, 14, 78],  m: [118, 30, 140], h: [176, 86, 198], p: [226, 172, 240] }, // Purple
+            { s: [14, 54, 28],  m: [32, 104, 56],  h: [74, 168, 104], p: [164, 228, 182] }  // Green
+        ];
 
         function resizeMehndiCurtainCanvas() {
             if (!mehndiSecEl) return;
@@ -1636,150 +1790,104 @@ html_content = """
             mcDpr = isMobile ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2);
             mehndiCurtainCanvas.width = Math.floor(mcW * mcDpr);
             mehndiCurtainCanvas.height = Math.floor(mcH * mcDpr);
-            mcCtx.setTransform(mcDpr, 0, 0, mcDpr, 0, 0);
+            if (mGlState) {
+                mGl.viewport(0, 0, mehndiCurtainCanvas.width, mehndiCurtainCanvas.height);
+            } else if (mCtx2D) {
+                mCtx2D.setTransform(mcDpr, 0, 0, mcDpr, 0, 0);
+            }
         }
         resizeMehndiCurtainCanvas();
 
-        let lastPointerX = null, lastPointerY = null;
-
-        function disturbMehndiCurtains(clientX, clientY, moveDX) {
-            if (!isCurtainOpening || currentPhoto1P < 0.06) return;
-            const rect = mehndiCurtainCanvas.getBoundingClientRect();
-            const px = clientX - rect.left;
-            const py = clientY - rect.top;
-            if (px < -20 || px > mcW + 20 || py < -20 || py > mcH + 20) return;
-
-            const totalBandW = mcW <= 768 ? mcW * 0.105 : mcW * 0.145;
-            const stripW = totalBandW / 4;
-
-            for (let s = 0; s < mehndiStrips.length; s++) {
-                const st = mehndiStrips[s];
-                const centerX = st.side === 0
-                    ? (st.idx + 0.5) * stripW
-                    : mcW - (st.idx + 0.5) * stripW;
-                const distX = px - centerX;
-                if (Math.abs(distX) > stripW * 2.4) continue;
-
-                const xWeight = Math.exp(-(distX * distX) / (2 * stripW * stripW * 1.2));
-                const pushDir = Math.abs(moveDX) > 0.5 ? Math.sign(moveDX) : (st.side === 0 ? 1 : -1);
-                const strength = Math.min(26, Math.max(8, Math.abs(moveDX) * 1.15));
-                const maxH = mcH * st.heightFrac;
-
-                for (let j = 1; j <= MEHNDI_ROWS; j++) {
-                    const ny = (j / MEHNDI_ROWS) * maxH;
-                    const dy = py - ny;
-                    const yWeight = Math.exp(-(dy * dy) / (2 * 135 * 135));
-                    const pinTop = j / MEHNDI_ROWS;
-                    st.vel[j] += pushDir * strength * xWeight * yWeight * pinTop * 0.95;
-                }
-            }
-        }
-
-        window.addEventListener('mousemove', (e) => {
-            const dx = lastPointerX !== null ? (e.clientX - lastPointerX) : 0;
-            lastPointerX = e.clientX;
-            lastPointerY = e.clientY;
-            disturbMehndiCurtains(e.clientX, e.clientY, dx);
-        }, { passive: true });
-
-        window.addEventListener('touchstart', (e) => {
-            if (e.touches.length !== 1) return;
-            const t = e.touches[0];
-            lastPointerX = t.clientX;
-            lastPointerY = t.clientY;
-            disturbMehndiCurtains(t.clientX, t.clientY, 12);
-        }, { passive: true });
-
-        window.addEventListener('touchmove', (e) => {
-            if (e.touches.length !== 1) return;
-            const t = e.touches[0];
-            const dx = lastPointerX !== null ? (t.clientX - lastPointerX) : 0;
-            lastPointerX = t.clientX;
-            lastPointerY = t.clientY;
-            disturbMehndiCurtains(t.clientX, t.clientY, dx);
-        }, { passive: true });
-
         function renderMehndiCurtains(timeSec, dropProgress) {
-            mcCtx.clearRect(0, 0, mcW, mcH);
-            if (dropProgress <= 0.005) return;
+            if (dropProgress <= 0.004) {
+                if (mGlState) {
+                    mGl.clearColor(0, 0, 0, 0);
+                    mGl.clear(mGl.COLOR_BUFFER_BIT);
+                } else if (mCtx2D) {
+                    mCtx2D.clearRect(0, 0, mcW, mcH);
+                }
+                return;
+            }
 
+            // Left-side only curtains: Orange, Yellow, Purple, Green
             const totalBandW = mcW <= 768 ? mcW * 0.105 : mcW * 0.145;
-            const stripW = (totalBandW / 4) * 1.18;
+            const stripW = (totalBandW / 4) * 1.16;
 
-            for (let s = 0; s < mehndiStrips.length; s++) {
-                const st = mehndiStrips[s];
-                const localP = clamp01((dropProgress - st.dropDelay) / (1 - 0.24));
-                const dropEase = easeInOutCubic(localP);
-                if (dropEase <= 0.005) continue;
+            if (mGlState) {
+                const { M_COLS, M_ROWS, mVertexData, indexCount, uTime, uAlpha } = mGlState;
+                let idx = 0;
 
-                for (let j = 1; j <= MEHNDI_ROWS; j++) {
-                    const prev = st.disp[j - 1];
-                    const cur = st.disp[j];
-                    const next = j < MEHNDI_ROWS ? st.disp[j + 1] : cur;
-                    const spring = -0.11 * cur + 0.16 * ((prev + next) * 0.5 - cur);
-                    st.vel[j] = (st.vel[j] + spring) * 0.89;
-                }
-                for (let j = 1; j <= MEHNDI_ROWS; j++) {
-                    st.disp[j] = Math.max(-55, Math.min(55, st.disp[j] + st.vel[j]));
-                }
+                for (let k = 0; k < 4; k++) {
+                    const localP = clamp01((dropProgress - k * 0.075) / 0.775);
+                    const ease = easeInOutCubic(localP);
+                    const baseX = k * (totalBandW / 4) - 4;
+                    const fullH = mcH * (0.98 - k * 0.055);
+                    const curDropY = -fullH * (1.0 - ease);
 
-                const baseX = st.side === 0
-                    ? st.idx * (totalBandW / 4) - 4
-                    : mcW - st.idx * (totalBandW / 4) - stripW + 4;
-                const fullH = mcH * st.heightFrac;
-                const curDropY = -fullH * (1 - dropEase);
-                const pal = st.pal;
+                    for (let i = 0; i <= M_COLS; i++) {
+                        const u = i / M_COLS;
+                        for (let j = 0; j <= M_ROWS; j++) {
+                            const v = j / M_ROWS;
+                            const breeze = Math.sin(v * 3.6 - timeSec * 1.35 + k * 1.1 + u * 2.5) * (2.5 + 6.5 * v);
+                            const dropWave = Math.sin(v * Math.PI * 2.0 - localP * 6.0) * Math.sin(ease * Math.PI) * 12.0 * v;
+                            const gather = 1.0 - (1.0 - ease) * 0.16 * v;
 
-                mcCtx.save();
-                mcCtx.globalAlpha = Math.min(0.94, dropEase * 1.25);
+                            const x = baseX + u * stripW * gather + breeze + dropWave;
+                            const y = curDropY + v * fullH + Math.sin(u * 2.5 * Math.PI * 2.0) * 3.0 * v;
 
-                for (let j = 0; j < MEHNDI_ROWS; j++) {
-                    const v0 = j / MEHNDI_ROWS;
-                    const v1 = (j + 1) / MEHNDI_ROWS;
-                    const y0 = curDropY + v0 * fullH;
-                    const y1 = curDropY + v1 * fullH;
-                    if (y1 < -4 || y0 > mcH + 4) continue;
-
-                    const breeze0 = Math.sin(timeSec * 1.45 + st.phase + v0 * 3.4) * (2.5 + 6.5 * v0);
-                    const breeze1 = Math.sin(timeSec * 1.45 + st.phase + v1 * 3.4) * (2.5 + 6.5 * v1);
-
-                    const gather0 = 1 - (1 - dropEase) * 0.18 * v0;
-                    const gather1 = 1 - (1 - dropEase) * 0.18 * v1;
-
-                    const x0L = baseX + breeze0 + st.disp[j];
-                    const x0R = x0L + stripW * gather0;
-                    const x1L = baseX + breeze1 + st.disp[j + 1];
-                    const x1R = x1L + stripW * gather1;
-
-                    const sheenShift = clamp01(0.45 + (st.disp[j] + st.disp[j + 1]) * 0.004 + Math.sin(timeSec * 1.2 + v0 * 2.8 + st.phase) * 0.08);
-                    const grad = mcCtx.createLinearGradient(x0L, y0, x0R, y0);
-                    grad.addColorStop(0.0, `rgb(${pal.shadow[0]},${pal.shadow[1]},${pal.shadow[2]})`);
-                    grad.addColorStop(0.22, `rgb(${pal.mid[0]},${pal.mid[1]},${pal.mid[2]})`);
-                    grad.addColorStop(Math.max(0.28, sheenShift - 0.12), `rgb(${pal.sheen[0]},${pal.sheen[1]},${pal.sheen[2]})`);
-                    grad.addColorStop(sheenShift, `rgb(${pal.spec[0]},${pal.spec[1]},${pal.spec[2]})`);
-                    grad.addColorStop(Math.min(0.84, sheenShift + 0.14), `rgb(${pal.mid[0]},${pal.mid[1]},${pal.mid[2]})`);
-                    grad.addColorStop(1.0, `rgb(${pal.shadow[0]},${pal.shadow[1]},${pal.shadow[2]})`);
-
-                    mcCtx.fillStyle = grad;
-                    mcCtx.beginPath();
-                    mcCtx.moveTo(x0L, y0 - 0.7);
-                    mcCtx.lineTo(x0R, y0 - 0.7);
-                    mcCtx.lineTo(x1R, y1 + 0.7);
-                    mcCtx.lineTo(x1L, y1 + 0.7);
-                    mcCtx.closePath();
-                    mcCtx.fill();
+                            mVertexData[idx++] = (x / mcW) * 2.0 - 1.0;
+                            mVertexData[idx++] = 1.0 - (y / mcH) * 2.0;
+                            mVertexData[idx++] = u;
+                            mVertexData[idx++] = v;
+                            mVertexData[idx++] = k;
+                            mVertexData[idx++] = ease;
+                        }
+                    }
                 }
 
-                const endY = curDropY + fullH;
-                if (endY > 0 && endY < mcH + 40) {
-                    const endX = baseX + Math.sin(timeSec * 1.45 + st.phase + 3.4) * 9 + st.disp[MEHNDI_ROWS];
-                    mcCtx.fillStyle = `rgb(${pal.shadow[0]},${pal.shadow[1]},${pal.shadow[2]})`;
-                    mcCtx.beginPath();
-                    mcCtx.ellipse(endX + stripW * 0.5, endY, stripW * 0.5, 5, 0, 0, Math.PI);
-                    mcCtx.fill();
+                mGl.clearColor(0, 0, 0, 0);
+                mGl.clear(mGl.COLOR_BUFFER_BIT);
+                mGl.uniform1f(uTime, timeSec);
+                mGl.uniform1f(uAlpha, Math.min(0.95, dropProgress * 1.3));
+                mGl.bufferSubData(mGl.ARRAY_BUFFER, 0, mVertexData);
+                mGl.drawElements(mGl.TRIANGLES, indexCount, mGl.UNSIGNED_SHORT, 0);
+            } else if (mCtx2D) {
+                mCtx2D.clearRect(0, 0, mcW, mcH);
+                const ROWS = 18;
+                for (let k = 0; k < 4; k++) {
+                    const localP = clamp01((dropProgress - k * 0.075) / 0.775);
+                    const ease = easeInOutCubic(localP);
+                    if (ease <= 0.005) continue;
+                    const baseX = k * (totalBandW / 4) - 4;
+                    const fullH = mcH * (0.98 - k * 0.055);
+                    const curDropY = -fullH * (1.0 - ease);
+                    const pal = MEHNDI_2D_PAL[k];
+                    mCtx2D.save();
+                    mCtx2D.globalAlpha = Math.min(0.95, ease * 1.25);
+                    for (let j = 0; j < ROWS; j++) {
+                        const v0 = j / ROWS, v1 = (j + 1) / ROWS;
+                        const y0 = curDropY + v0 * fullH, y1 = curDropY + v1 * fullH;
+                        if (y1 < -4 || y0 > mcH + 4) continue;
+                        const b0 = Math.sin(v0 * 3.6 - timeSec * 1.35 + k * 1.1) * (2.5 + 6.5 * v0);
+                        const b1 = Math.sin(v1 * 3.6 - timeSec * 1.35 + k * 1.1) * (2.5 + 6.5 * v1);
+                        const grad = mCtx2D.createLinearGradient(baseX + b0, y0, baseX + b0 + stripW, y0);
+                        grad.addColorStop(0.0, `rgb(${pal.s[0]},${pal.s[1]},${pal.s[2]})`);
+                        grad.addColorStop(0.25, `rgb(${pal.m[0]},${pal.m[1]},${pal.m[2]})`);
+                        grad.addColorStop(0.45, `rgb(${pal.h[0]},${pal.h[1]},${pal.h[2]})`);
+                        grad.addColorStop(0.55, `rgb(${pal.p[0]},${pal.p[1]},${pal.p[2]})`);
+                        grad.addColorStop(0.75, `rgb(${pal.m[0]},${pal.m[1]},${pal.m[2]})`);
+                        grad.addColorStop(1.0, `rgb(${pal.s[0]},${pal.s[1]},${pal.s[2]})`);
+                        mCtx2D.fillStyle = grad;
+                        mCtx2D.beginPath();
+                        mCtx2D.moveTo(baseX + b0, y0 - 0.7);
+                        mCtx2D.lineTo(baseX + b0 + stripW, y0 - 0.7);
+                        mCtx2D.lineTo(baseX + b1 + stripW, y1 + 0.7);
+                        mCtx2D.lineTo(baseX + b1, y1 + 0.7);
+                        mCtx2D.closePath();
+                        mCtx2D.fill();
+                    }
+                    mCtx2D.restore();
                 }
-
-                mcCtx.restore();
             }
         }
 
@@ -2061,11 +2169,11 @@ html_content = """
             if (oillampWrap) {
                 const xLamp = -100 + c1 * 100;
                 oillampWrap.style.opacity = op1.toFixed(3);
-                oillampWrap.style.transform = `translate3d(${xLamp.toFixed(3)}%, -50%, 0)`;
+                oillampWrap.style.transform = `translate3d(${xLamp.toFixed(3)}%, 0, 0)`;
             }
-            // 2) PNG1.png slides in from right side overlapping oillamp.png (105% -> 18%)
+            // 2) PNG1.png slides in from LEFT side (-105% -> -16%)
             if (png1Wrap) {
-                const xPng1 = 105 - c1 * (105 - 18);
+                const xPng1 = -105 + c1 * (105 - 16);
                 png1Wrap.style.opacity = op1.toFixed(3);
                 png1Wrap.style.transform = isSmall
                     ? `translate3d(${xPng1.toFixed(3)}%, 0, 0)`
@@ -2092,7 +2200,7 @@ html_content = """
             }
 
             // Section 4 (Mehndi Schedule):
-            // PNG2.png slides leftward OUT from center behind dull green shield (100% -> 0%)
+            // PNG2.png slides leftward OUT from center behind dark green shield (100% -> 0%)
             const c3 = clamp01(p3);
             const op3 = clamp01(c3 * 1.35);
             if (png2Wrap) {
@@ -2236,7 +2344,7 @@ html_content = """
         });
 
         // ============================================================
-        // 6. DULL GREEN SECONDARY THEME TRANSITION + POP-UP TRIGGER
+        // 6. DARKER DULL GREEN SECONDARY THEME TRANSITION + POP-UP TRIGGER
         // ============================================================
         function setSecondaryThemeActive(isActive) {
             if (isActive) {
@@ -2313,7 +2421,7 @@ html_content = """
                 bgCtx.restore();
             }
 
-            // 2. V-Formation Pencil Bird Flocks (Dark brown on Marigold -> Champagne cream on Dull Green)
+            // 2. V-Formation Pencil Bird Flocks (Dark brown on Marigold -> Champagne cream on Dark Green)
             const br = Math.round(68 + themeBlend * (245 - 68));
             const bg = Math.round(34 + themeBlend * (226 - 34));
             const bb = Math.round(16 + themeBlend * (185 - 16));
@@ -2371,7 +2479,7 @@ html_content = """
                 }
             }
 
-            // 3. Behind-Names Explosion Bird Flock (Champagne gold/cream on Dull Green)
+            // 3. Behind-Names Explosion Bird Flock (Champagne gold/cream on Dark Green)
             if (explosionBirds.length > 0) {
                 midCtx.clearRect(0, 0, dW, dH);
                 midCtx.strokeStyle = '#f5deb3';
@@ -2548,9 +2656,6 @@ html_content = """
                         el.classList.add('couple-revealed');
                         setSecondaryThemeActive(true);
                         triggerCoupleCelebration();
-                    }
-                    if (el.classList.contains('schedule-box')) {
-                        updateTableSlideBar();
                     }
                 } else {
                     if (el.classList.contains('fade-up')) { el.classList.remove('visible-up'); }
