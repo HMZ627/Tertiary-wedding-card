@@ -232,7 +232,44 @@ html_content = """
         }
 
         /* =========================================================
-           THICKER GOLDEN HORIZONTAL SECTION DIVIDERS (6px)
+           GREEN SECTION DIVIDERS (For Primary Marigold Background)
+           ========================================================= */
+        .green-section-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(14, 90, 50, 0.30) 5%, 
+                #0d542f 25%, 
+                #34c77b 50%, 
+                #0d542f 75%, 
+                rgba(14, 90, 50, 0.30) 95%, 
+                transparent 100%
+            );
+            box-shadow: 0 0 16px rgba(24, 140, 76, 0.75), 0 2px 4px rgba(0, 0, 0, 0.35);
+            z-index: 25;
+            pointer-events: none;
+        }
+        .green-section-divider::before {
+            content: '❖';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #d8ffe8;
+            font-size: 22px;
+            line-height: 1;
+            text-shadow: 0 0 10px #198754, 0 0 16px rgba(150, 255, 195, 0.95);
+            background: rgba(10, 54, 28, 0.78);
+            border-radius: 50%;
+            padding: 2px 7px;
+        }
+
+        /* =========================================================
+           GOLDEN SECTION DIVIDERS (For Secondary Dark Green Background)
            ========================================================= */
         .gold-section-divider {
             position: absolute;
@@ -266,6 +303,46 @@ html_content = """
             background: rgba(26, 16, 8, 0.6);
             border-radius: 50%;
             padding: 2px 7px;
+        }
+
+        /* Vertical Golden Side Boundary Lines + Emblem (Looking Forward Section) */
+        .gold-vertical-divider {
+            position: absolute;
+            top: 2%;
+            height: 96%;
+            width: 6px;
+            background: linear-gradient(180deg,
+                transparent 0%,
+                rgba(212, 175, 55, 0.25) 5%,
+                #d4af37 25%,
+                #fff4b8 50%,
+                #d4af37 75%,
+                rgba(212, 175, 55, 0.25) 95%,
+                transparent 100%
+            );
+            box-shadow: 0 0 16px rgba(245, 211, 118, 0.85), 2px 0 4px rgba(0, 0, 0, 0.4);
+            z-index: 25;
+            pointer-events: none;
+        }
+        .gold-vertical-divider.left {
+            left: clamp(20px, 16vw, 240px);
+        }
+        .gold-vertical-divider.right {
+            right: clamp(20px, 16vw, 240px);
+        }
+        .gold-vertical-divider::before {
+            content: '❖';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff4b8;
+            font-size: 22px;
+            line-height: 1;
+            text-shadow: 0 0 10px #d4af37, 0 0 16px rgba(255, 244, 184, 0.95);
+            background: rgba(16, 28, 14, 0.72);
+            border-radius: 50%;
+            padding: 5px 2px;
         }
 
         /* --- Part 1 Container (Marigold Primary Background) --- */
@@ -355,10 +432,11 @@ html_content = """
 
         /* =========================================================
            SECTION 1: MEHNDI INVITE
-           - Glowing White Inviting Text + Glowing Rose-Red Invitation Phrase
-           - MEHNDI Centerpiece in Cinzel Decorative
+           - Glowing White-Golden Outlines on Inviting Section Text
+           - Glowing Rose-Red "cordially invited" + White-Golden Outline
+           - MEHNDI Centerpiece in Cinzel Decorative + White-Golden Outline
            - oillamp.png: Right-aligned, occupying 30% area of mobile screen
-           - Curtains Spread Wide Across Mobile to Draped Behind Text
+           - Curtains Limited to 50% of Mobile Screen Behind Text
            ========================================================= */
         #sec-mehndi-invite {
             align-items: flex-start;
@@ -391,7 +469,7 @@ html_content = """
             inset: 0;
             width: 100%;
             height: 100%;
-            z-index: 15; /* Sits behind text (z: 18) */
+            z-index: 15;
             pointer-events: none;
         }
 
@@ -414,20 +492,31 @@ html_content = """
             text-align: center;
         }
 
-        /* Glowing White Inviting Text */
+        /* Glowing White Text + White-Golden Outlines */
         .sub-header-text {
             font-size: 1.55rem;
             line-height: 1.75;
             position: relative;
             color: #ffffff;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 20px rgba(255, 255, 255, 0.65), 0 2px 4px rgba(0, 0, 0, 0.35);
+            paint-order: stroke fill;
+            -webkit-text-stroke: 2px rgba(255, 232, 145, 0.94);
+            text-shadow:
+                0 0 8px rgba(255, 255, 255, 0.95),
+                0 0 18px rgba(255, 224, 112, 0.95),
+                0 0 32px rgba(255, 198, 56, 0.75),
+                0 2px 5px rgba(59, 31, 11, 0.35);
         }
-        /* Glowing Rose Red Invitation Phrase */
+        /* Glowing Rose Red Invitation Phrase + White-Golden Outline */
         .cordially-inviting-glow {
             color: #ff033e !important;
             font-weight: 700;
             font-style: italic;
-            text-shadow: 0 0 14px rgba(255, 3, 62, 0.95), 0 0 28px rgba(255, 3, 62, 0.75), 0 0 42px rgba(255, 3, 62, 0.45);
+            paint-order: stroke fill;
+            -webkit-text-stroke: 2.2px rgba(255, 244, 198, 0.94);
+            text-shadow:
+                0 0 12px rgba(255, 3, 62, 0.95),
+                0 0 24px rgba(255, 224, 130, 0.85),
+                0 0 38px rgba(255, 3, 62, 0.6);
         }
 
         .mehndi-title {
@@ -439,14 +528,24 @@ html_content = """
             letter-spacing: 6px;
             margin: 16px 0 10px 0;
             line-height: 1.15;
-            text-shadow: 0 3px 18px rgba(255, 240, 175, 0.85), 0 2px 6px rgba(10, 77, 41, 0.35);
+            paint-order: stroke fill;
+            -webkit-text-stroke: 3.5px rgba(255, 245, 196, 0.96);
+            text-shadow:
+                0 0 12px rgba(255, 255, 255, 0.95),
+                0 0 24px rgba(255, 220, 105, 0.90),
+                0 3px 8px rgba(10, 77, 41, 0.40);
         }
         .of-ellipsis {
             display: block;
             font-size: 1.7rem;
             font-style: italic;
             color: #ffffff;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 20px rgba(255, 255, 255, 0.65), 0 2px 4px rgba(0, 0, 0, 0.35);
+            paint-order: stroke fill;
+            -webkit-text-stroke: 2px rgba(255, 232, 145, 0.94);
+            text-shadow:
+                0 0 8px rgba(255, 255, 255, 0.95),
+                0 0 18px rgba(255, 224, 112, 0.95),
+                0 0 32px rgba(255, 198, 56, 0.75);
         }
 
         /* --- Detailed Blooming Garden Sequence --- */
@@ -498,7 +597,7 @@ html_content = """
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: right center; /* Right-most edge is locked & always visible */
+            object-position: right center;
         }
 
         /* PNG1.png: Slides in from LEFT side with dynamic rotating tilt entrance! */
@@ -611,9 +710,10 @@ html_content = """
             background: rgba(13, 25, 12, 0.55);
         }
 
-        /* Section 3: Looking Forward (All 10 Names) */
+        /* Section 3: Looking Forward (Boundaried on Both Sides by Vertical Golden Lines + Emblem) */
         .looking-forward-box {
-            max-width: 760px;
+            max-width: 720px;
+            padding: 0 26px;
             margin: 0 auto;
             opacity: 0;
             filter: blur(12px);
@@ -622,6 +722,8 @@ html_content = """
             line-height: 1.65;
             font-size: 1.18rem;
             color: #f4e8d3;
+            position: relative;
+            z-index: 18;
         }
         .looking-forward-heading {
             font-family: 'Great Vibes', cursive;
@@ -646,7 +748,6 @@ html_content = """
             padding-right: 6vw;
         }
 
-        /* Seamlessly Feathered Dark Green Blend Shield */
         #schedule-dullgreen-shield {
             position: absolute;
             right: 0;
@@ -671,7 +772,6 @@ html_content = """
             opacity: 1;
         }
 
-        /* 2.5x Larger PNG2.png Container */
         .png2-schedule-wrap {
             position: absolute;
             left: 0;
@@ -841,24 +941,24 @@ html_content = """
                 --png2-w: 92vw; /* 2.5x larger scale on mobile */
             }
             #sec-mehndi-invite {
-                padding-left: 6vw;
+                padding-left: 5vw;
             }
-            /* Seamlessly covers left portion of oillamp so exactly 30vw (30%) of rightmost lamp stays visible */
+            /* Seamlessly covers left portion of oillamp so 30vw (30%) of rightmost lamp stays visible */
             #mehndi-marigold-shield {
                 width: calc(100% - 30vw);
                 -webkit-mask-image: linear-gradient(to right, black calc(100% - 50px), transparent 100%);
                 mask-image: linear-gradient(to right, black calc(100% - 50px), transparent 100%);
             }
             .mehndi-left-col {
-                width: 64vw;
+                width: 65vw;
                 margin-bottom: 16vh;
             }
             .oillamp-wrap {
                 right: 0;
-                width: 48vw; /* 48vw wide, right aligned, so 18vw is under the 70vw shield, 30vw is visible */
+                width: 48vw; /* 48vw wide, right aligned, so 18vw is under 70vw shield, 30vw is visible */
             }
             .oillamp-wrap .couple-photo {
-                object-position: right center; /* Rightmost edge is always seen */
+                object-position: right center;
             }
             .png1-invite-wrap {
                 top: auto;
@@ -890,6 +990,11 @@ html_content = """
                 aspect-ratio: 3 / 4;
             }
 
+            /* Section 3 (Looking Forward vertical lines near screen edges on mobile) */
+            .gold-vertical-divider.left { left: 12px; }
+            .gold-vertical-divider.right { right: 12px; }
+            .looking-forward-box { padding: 0 22px; }
+
             /* Section 4 (Schedule + 2.5x Larger PNG2.png) */
             #sec-schedule {
                 padding-right: 4vw;
@@ -908,7 +1013,7 @@ html_content = """
 
         @media (max-width: 768px) {
             .snap-section { padding: 4vh 22px; }
-            #sec-mehndi-invite { padding: 4vh 0 4vh 6vw; }
+            #sec-mehndi-invite { padding: 4vh 0 4vh 5vw; }
             #sec-schedule { padding: 4vh 4vw; }
 
             .bismillah, .type-fade, .hadith-box, .looking-forward-box, .schedule-box, .rsvp-box, .footer-text {
@@ -925,9 +1030,24 @@ html_content = """
 
             .type-fade { font-size: 1.35rem !important; margin-bottom: 4.5vh; }
             .hadith-trans { font-size: 1.15rem; }
-            .sub-header-text { font-size: 1.05rem; line-height: 1.55; }
-            .mehndi-title { font-size: clamp(2.0rem, 8.5vw, 2.7rem); letter-spacing: 3px; margin: 12px 0 6px 0; }
-            .of-ellipsis { font-size: 1.15rem; }
+            .sub-header-text {
+                font-size: 1.05rem;
+                line-height: 1.55;
+                -webkit-text-stroke: 1.3px rgba(255, 232, 145, 0.94);
+            }
+            .cordially-inviting-glow {
+                -webkit-text-stroke: 1.5px rgba(255, 244, 198, 0.94);
+            }
+            .mehndi-title {
+                font-size: clamp(2.0rem, 8.5vw, 2.7rem);
+                letter-spacing: 3px;
+                margin: 12px 0 6px 0;
+                -webkit-text-stroke: 2.5px rgba(255, 245, 196, 0.96);
+            }
+            .of-ellipsis {
+                font-size: 1.15rem;
+                -webkit-text-stroke: 1.3px rgba(255, 232, 145, 0.94);
+            }
             .garden-container { gap: 18px; height: 82px; margin-top: 14px; }
             .flower { font-size: 3.2rem; }
             .butterfly { font-size: 1.7rem; }
@@ -941,7 +1061,10 @@ html_content = """
             .looking-forward-box {
                 font-size: 1.0rem;
                 line-height: 1.52;
+                padding: 0 18px;
             }
+            .gold-vertical-divider.left { left: 10px; }
+            .gold-vertical-divider.right { right: 10px; }
 
             /* --- DEDICATED MOBILE SCHEDULE UI --- */
             .schedule-box {
@@ -1016,6 +1139,7 @@ html_content = """
             .looking-forward-box {
                 font-size: 0.94rem;
                 line-height: 1.48;
+                padding: 0 16px;
             }
         }
     </style>
@@ -1053,7 +1177,7 @@ html_content = """
     <!-- Website Content -->
     <div class="content" id="main-content">
 
-       <!-- PART 1: Marigold Primary Theme -->
+       <!-- PART 1: Marigold Primary Theme (Green Dividers) -->
        <div id="part1-wrapper" class="part1-container">
            <!-- SECTION 0: Bismillah + Translation + Hadees Mubarak -->
            <section id="sec-bismillah" class="snap-section">
@@ -1068,10 +1192,10 @@ html_content = """
                    <div class="hadith-trans">"Nikah is my Sunnah" — (Sahih Muslim)</div>
                </div>
 
-               <div class="gold-section-divider"></div>
+               <div class="green-section-divider"></div>
            </section>
 
-           <!-- SECTION 1: Mehndi Invite (Glowing White Text + Glowing Rose-Red Phrase + Curtains Spread Wide Behind Text + oillamp in 30% Right Area) -->
+           <!-- SECTION 1: Mehndi Invite -->
            <section id="sec-mehndi-invite" class="snap-section">
                <!-- oillamp.png in 30% right area, sliding out rightward from behind marigold shield -->
                <div id="oillamp-wrap" class="oillamp-wrap">
@@ -1081,7 +1205,7 @@ html_content = """
                <!-- Seamlessly Feathered Marigold Shield covering left of oillamp.png -->
                <div id="mehndi-marigold-shield"></div>
 
-               <!-- Silky Curtains Spreading 72% Wide on Mobile to Draped Behind Text -->
+               <!-- Silky Curtains Limited to 50% Width on Mobile Behind Text -->
                <canvas id="mehndi-curtains-canvas"></canvas>
 
                <!-- PNG1.png sliding in from LEFT side with dynamic rotating tilt entrance -->
@@ -1089,7 +1213,7 @@ html_content = """
                    __PNG1_HTML__
                </div>
 
-               <!-- Left-side Glowing Invitation Text (sits proudly in front of curtains) -->
+               <!-- Left-side Glowing White-Golden Outlined Invitation Text -->
                <div class="mehndi-left-col obs ink-trigger">
                    <div class="ink-spread-anim">
                        <div class="sub-header-text">
@@ -1179,11 +1303,11 @@ html_content = """
                    </div>
                </div>
 
-               <div class="gold-section-divider"></div>
+               <div class="green-section-divider"></div>
            </section>
        </div>
 
-       <!-- PART 2: Much Darker Green Secondary Theme -->
+       <!-- PART 2: Much Darker Green Secondary Theme (Golden Dividers) -->
        <div id="part2-section">
            <!-- SECTION 2: Bride's Name Only + Previous Card Pictures (couple2.png Left 60deg & couple.png Right) + Pop-Up -->
            <section id="sec-bride" class="snap-section">
@@ -1203,8 +1327,11 @@ html_content = """
                <div class="gold-section-divider"></div>
            </section>
 
-           <!-- SECTION 3: Looking Forward -->
+           <!-- SECTION 3: Looking Forward (Boundaried Left & Right with Vertical Golden Lines + Emblem) -->
            <section id="sec-looking-forward" class="snap-section">
+               <div class="gold-vertical-divider left"></div>
+               <div class="gold-vertical-divider right"></div>
+
                <div class="looking-forward-box obs fade-up">
                    <div class="looking-forward-heading">Looking Forward:</div>
                    <div class="looking-forward-name">Ms. Hammad Farooq</div>
@@ -1687,7 +1814,7 @@ html_content = """
 
         // ============================================================
         // 3. LEFT-SIDE UN-INTERACTIVE WEBGEL SILKY MEHNDI CURTAINS
-        //    (Spreads Across 72% Width on Mobile to Draped Behind Text!)
+        //    (Limited to <= 50% of Mobile Screen, Draped Behind Text!)
         // ============================================================
         const mehndiSecEl = document.getElementById('sec-mehndi-invite');
         const mehndiCurtainCanvas = document.getElementById('mehndi-curtains-canvas');
@@ -1831,7 +1958,7 @@ html_content = """
             mGl.vertexAttribPointer(maMeta, 2, mGl.FLOAT, false, 24, 16);
 
             mGl.enable(mGl.BLEND);
-            mGl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            mGl.blendFunc(mGl.SRC_ALPHA, mGl.ONE_MINUS_SRC_ALPHA);
 
             mGlState = {
                 M_COLS, M_ROWS, mVertexData,
@@ -1875,8 +2002,8 @@ html_content = """
                 return;
             }
 
-            // Spread wide on mobile (72% screen width) to draped gracefully behind text!
-            const totalBandW = mcW <= 768 ? mcW * 0.72 : mcW * 0.28;
+            // Limit colored curtains strictly to 50% of mobile screen (46.5% + overlap <= 50%), 28% on desktop
+            const totalBandW = mcW <= 768 ? mcW * 0.465 : mcW * 0.28;
             const stripW = (totalBandW / 4) * 1.15;
 
             if (mGlState) {
@@ -1898,7 +2025,8 @@ html_content = """
                             const dropWave = Math.sin(v * Math.PI * 2.0 - localP * 6.0) * Math.sin(ease * Math.PI) * 12.0 * v;
                             const gather = 1.0 - (1.0 - ease) * 0.16 * v;
 
-                            const x = baseX + u * stripW * gather + breeze + dropWave;
+                            let x = baseX + u * stripW * gather + breeze + dropWave;
+                            if (mcW <= 768) x = Math.min(x, mcW * 0.50);
                             const y = curDropY + v * fullH + Math.sin(u * 2.5 * Math.PI * 2.0) * 3.0 * v;
 
                             mVertexData[idx++] = (x / mcW) * 2.0 - 1.0;
@@ -1936,7 +2064,9 @@ html_content = """
                         if (y1 < -4 || y0 > mcH + 4) continue;
                         const b0 = Math.sin(v0 * 3.6 - timeSec * 1.35 + k * 1.1) * (2.5 + 6.5 * v0);
                         const b1 = Math.sin(v1 * 3.6 - timeSec * 1.35 + k * 1.1) * (2.5 + 6.5 * v1);
-                        const grad = mCtx2D.createLinearGradient(baseX + b0, y0, baseX + b0 + stripW, y0);
+                        const x0R = mcW <= 768 ? Math.min(baseX + b0 + stripW, mcW * 0.50) : (baseX + b0 + stripW);
+                        const x1R = mcW <= 768 ? Math.min(baseX + b1 + stripW, mcW * 0.50) : (baseX + b1 + stripW);
+                        const grad = mCtx2D.createLinearGradient(baseX + b0, y0, x0R, y0);
                         grad.addColorStop(0.0, `rgb(${pal.s[0]},${pal.s[1]},${pal.s[2]})`);
                         grad.addColorStop(0.25, `rgb(${pal.m[0]},${pal.m[1]},${pal.m[2]})`);
                         grad.addColorStop(0.45, `rgb(${pal.h[0]},${pal.h[1]},${pal.h[2]})`);
@@ -1946,8 +2076,8 @@ html_content = """
                         mCtx2D.fillStyle = grad;
                         mCtx2D.beginPath();
                         mCtx2D.moveTo(baseX + b0, y0 - 0.7);
-                        mCtx2D.lineTo(baseX + b0 + stripW, y0 - 0.7);
-                        mCtx2D.lineTo(baseX + b1 + stripW, y1 + 0.7);
+                        mCtx2D.lineTo(x0R, y0 - 0.7);
+                        mCtx2D.lineTo(x1R, y1 + 0.7);
                         mCtx2D.lineTo(baseX + b1, y1 + 0.7);
                         mCtx2D.closePath();
                         mCtx2D.fill();
