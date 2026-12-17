@@ -1334,15 +1334,14 @@ html_content = """
 
                <div class="looking-forward-box obs fade-up">
                    <div class="looking-forward-heading">Looking Forward:</div>
-                   <div class="looking-forward-name">Ms. Hammad Farooq</div>
-                   <div class="looking-forward-name">Raju Shafi Chohan</div>
-                   <div class="looking-forward-name">Lee Shafi Chohan</div>
-                   <div class="looking-forward-name">Haseeb Fatima</div>
-                   <div class="looking-forward-name">Mohtarma Abeeha Fatima (D/o Ahsan Rasheed LGS wale)</div>
-                   <div class="looking-forward-name">Bibi Maryam Nawaz</div>
-                   <div class="looking-forward-name">Bibi Sabahat Chohan</div>
-                   <div class="looking-forward-name">Elaichi</div>
-                   <div class="looking-forward-name">Aam</div>
+                   <div class="looking-forward-name">Leena Zubair</div>
+                   <div class="looking-forward-name">Rija Shafi Chohan</div>
+                   <div class="looking-forward-name">Hasba Fatima</div>
+                   <div class="looking-forward-name">Alishba Shahbaz</div>
+                   <div class="looking-forward-name">Amna Amjad</div>
+                   <div class="looking-forward-name">Abeeha Fatima</div>
+                   <div class="looking-forward-name">Amber Umair</div>
+                   <div class="looking-forward-name"></div>
                    <div class="looking-forward-name">and All czns</div>
                </div>
 
