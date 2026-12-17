@@ -719,24 +719,29 @@ html_content = """
             filter: blur(12px);
             transform: translateY(24px);
             transition: opacity 1.15s ease-out, filter 1.15s ease-out, transform 1.15s ease-out;
-            line-height: 1.65;
-            font-size: 1.18rem;
+            line-height: 1.75;
+            font-size: 1.24rem;
             color: #f4e8d3;
             position: relative;
             z-index: 18;
         }
         .looking-forward-heading {
             font-family: 'Great Vibes', cursive;
-            font-size: clamp(2.4rem, 6vw, 3.1rem);
+            font-size: clamp(2.5rem, 6.2vw, 3.2rem);
             color: #fbe59c;
-            margin: 0 0 12px 0;
+            margin: 0 0 14px 0;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
         }
         .looking-forward-name {
             font-weight: 600;
             color: #fff9ed;
-            margin: 2px 0;
+            margin: 3px 0;
             text-shadow: 0 1px 6px rgba(0, 0, 0, 0.40);
+        }
+        .looking-forward-cousins {
+            margin-top: 22px;
+            font-style: italic;
+            color: #fbe59c;
         }
 
         /* =========================================================
@@ -1059,9 +1064,12 @@ html_content = """
             .couple-photo-wrap-2 { bottom: 1.5vh; width: min(170px, 42vw); }
 
             .looking-forward-box {
-                font-size: 1.0rem;
-                line-height: 1.52;
+                font-size: 1.08rem;
+                line-height: 1.65;
                 padding: 0 18px;
+            }
+            .looking-forward-cousins {
+                margin-top: 18px;
             }
             .gold-vertical-divider.left { left: 10px; }
             .gold-vertical-divider.right { right: 10px; }
@@ -1137,8 +1145,8 @@ html_content = """
             .couple-photo-wrap { width: min(195px, 52vw); }
             .couple-photo-wrap-2 { width: min(155px, 40vw); }
             .looking-forward-box {
-                font-size: 0.94rem;
-                line-height: 1.48;
+                font-size: 1.0rem;
+                line-height: 1.58;
                 padding: 0 16px;
             }
         }
@@ -1335,14 +1343,13 @@ html_content = """
                <div class="looking-forward-box obs fade-up">
                    <div class="looking-forward-heading">Looking Forward:</div>
                    <div class="looking-forward-name">Leena Zubair</div>
-                   <div class="looking-forward-name">Rija Shafi Chohan</div>
-                   <div class="looking-forward-name">Hasba Fatima</div>
-                   <div class="looking-forward-name">Alishba Shahbaz</div>
-                   <div class="looking-forward-name">Amna Amjad</div>
-                   <div class="looking-forward-name">Abeeha Fatima</div>
                    <div class="looking-forward-name">Amber Umair</div>
-                   <div class="looking-forward-name"></div>
-                   <div class="looking-forward-name">and All czns</div>
+                   <div class="looking-forward-name">Hasba Fatima</div>
+                   <div class="looking-forward-name">Rija Shafi Chohan</div>
+                   <div class="looking-forward-name">Alishba Shahbaz</div>
+                   <div class="looking-forward-name">Abeeha Fatima</div>
+                   <div class="looking-forward-name">Amna Amjad</div>
+                   <div class="looking-forward-name looking-forward-cousins">And all cousins</div>
                </div>
 
                <div class="gold-section-divider"></div>
@@ -1813,7 +1820,7 @@ html_content = """
 
         // ============================================================
         // 3. LEFT-SIDE UN-INTERACTIVE WEBGEL SILKY MEHNDI CURTAINS
-        //    (Limited to <= 50% of Mobile Screen, Draped Behind Text!)
+        //    (Limited to 50% of Mobile Screen, Draped Behind Text!)
         // ============================================================
         const mehndiSecEl = document.getElementById('sec-mehndi-invite');
         const mehndiCurtainCanvas = document.getElementById('mehndi-curtains-canvas');
