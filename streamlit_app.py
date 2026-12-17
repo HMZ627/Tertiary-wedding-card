@@ -345,6 +345,46 @@ html_content = """
             padding: 5px 2px;
         }
 
+        /* --- Animated "Scroll down ↓" Section Guide Hint --- */
+        .section-scroll-hint {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-style: italic;
+            cursor: pointer;
+            z-index: 26;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            animation: scrollGuideBounce 2.2s infinite ease-in-out;
+            transition: opacity 0.3s ease;
+        }
+        .section-scroll-hint .scroll-arrow {
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+        @keyframes scrollGuideBounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 6px); }
+        }
+
+        #part1-wrapper .section-scroll-hint {
+            color: #ffeaa7;
+            text-shadow: 0 1px 4px rgba(45, 10, 0, 0.85), 0 0 10px rgba(212, 175, 55, 0.7);
+        }
+        #part2-section .section-scroll-hint {
+            color: #fbe59c;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+        }
+
         /* --- Part 1 Container (Marigold Primary Background) --- */
         .part1-container {
             position: relative;
@@ -432,11 +472,6 @@ html_content = """
 
         /* =========================================================
            SECTION 1: MEHNDI INVITE
-           - Glowing White-Golden Outlines on Inviting Section Text
-           - Glowing Rose-Red "cordially invited" + White-Golden Outline
-           - MEHNDI Centerpiece in Cinzel Decorative + White-Golden Outline
-           - oillamp.png: Right-aligned, occupying 30% area of mobile screen
-           - Curtains Limited to 50% of Mobile Screen Behind Text
            ========================================================= */
         #sec-mehndi-invite {
             align-items: flex-start;
@@ -579,7 +614,7 @@ html_content = """
         @keyframes continuousBloom { 0% { transform: scale(1) rotate(-3deg); } 100% { transform: scale(1.08) rotate(3deg); } }
         @keyframes hoverfly { 0% { transform: translateY(0) translateX(0) rotate(-10deg); } 100% { transform: translateY(-15px) translateX(15px) rotate(15deg); } }
 
-        /* oillamp.png: Right-aligned, right-most part stays anchored & seen at the right screen edge */
+        /* oillamp.png: Right-aligned, central focal point */
         .oillamp-wrap {
             position: absolute;
             right: 0;
@@ -600,7 +635,7 @@ html_content = """
             object-position: right center;
         }
 
-        /* PNG1.png: Slides in from LEFT side with dynamic rotating tilt entrance! */
+        /* PNG1.png */
         .png1-invite-wrap {
             position: absolute;
             left: 0;
@@ -710,7 +745,7 @@ html_content = """
             background: rgba(13, 25, 12, 0.55);
         }
 
-        /* Section 3: Looking Forward (Boundaried on Both Sides by Vertical Golden Lines + Emblem) */
+        /* Section 3: Looking Forward (Framed with Vertical Golden Lines) */
         .looking-forward-box {
             max-width: 720px;
             padding: 0 26px;
@@ -942,13 +977,12 @@ html_content = """
            ========================================= */
         @media (max-width: 960px) {
             :root {
-                --lamp-w: 48vw; /* Container width */
-                --png2-w: 92vw; /* 2.5x larger scale on mobile */
+                --lamp-w: 48vw;
+                --png2-w: 92vw;
             }
             #sec-mehndi-invite {
                 padding-left: 5vw;
             }
-            /* Seamlessly covers left portion of oillamp so 30vw (30%) of rightmost lamp stays visible */
             #mehndi-marigold-shield {
                 width: calc(100% - 30vw);
                 -webkit-mask-image: linear-gradient(to right, black calc(100% - 50px), transparent 100%);
@@ -960,7 +994,7 @@ html_content = """
             }
             .oillamp-wrap {
                 right: 0;
-                width: 48vw; /* 48vw wide, right aligned, so 18vw is under 70vw shield, 30vw is visible */
+                width: 48vw;
             }
             .oillamp-wrap .couple-photo {
                 object-position: right center;
@@ -995,7 +1029,7 @@ html_content = """
                 aspect-ratio: 3 / 4;
             }
 
-            /* Section 3 (Looking Forward vertical lines near screen edges on mobile) */
+            /* Section 3 (Looking Forward vertical lines) */
             .gold-vertical-divider.left { left: 12px; }
             .gold-vertical-divider.right { right: 12px; }
             .looking-forward-box { padding: 0 22px; }
@@ -1031,6 +1065,17 @@ html_content = """
             }
             .ink-spread-anim {
                 filter: blur(6px);
+            }
+
+            /* oillamp.png: Right 30% area with centered focal point */
+            .oillamp-wrap {
+                right: 0;
+                width: 32vw;
+                height: 100%;
+            }
+            .oillamp-wrap .couple-photo {
+                object-fit: cover;
+                object-position: center center !important;
             }
 
             .type-fade { font-size: 1.35rem !important; margin-bottom: 4.5vh; }
@@ -1200,6 +1245,10 @@ html_content = """
                    <div class="hadith-trans">"Nikah is my Sunnah" — (Sahih Muslim)</div>
                </div>
 
+               <div class="section-scroll-hint" onclick="stepSection(1)">
+                   <span>Scroll down</span>
+                   <span class="scroll-arrow">↓</span>
+               </div>
                <div class="green-section-divider"></div>
            </section>
 
@@ -1311,6 +1360,10 @@ html_content = """
                    </div>
                </div>
 
+               <div class="section-scroll-hint" onclick="stepSection(1)">
+                   <span>Scroll down</span>
+                   <span class="scroll-arrow">↓</span>
+               </div>
                <div class="green-section-divider"></div>
            </section>
        </div>
@@ -1332,6 +1385,10 @@ html_content = """
                    __COUPLE_HTML__
                </div>
 
+               <div class="section-scroll-hint" onclick="stepSection(1)">
+                   <span>Scroll down</span>
+                   <span class="scroll-arrow">↓</span>
+               </div>
                <div class="gold-section-divider"></div>
            </section>
 
@@ -1352,6 +1409,10 @@ html_content = """
                    <div class="looking-forward-name looking-forward-cousins">And all cousins</div>
                </div>
 
+               <div class="section-scroll-hint" onclick="stepSection(1)">
+                   <span>Scroll down</span>
+                   <span class="scroll-arrow">↓</span>
+               </div>
                <div class="gold-section-divider"></div>
            </section>
 
@@ -1386,6 +1447,10 @@ html_content = """
                    </div>
                </div>
 
+               <div class="section-scroll-hint" onclick="stepSection(1)">
+                   <span>Scroll down</span>
+                   <span class="scroll-arrow">↓</span>
+               </div>
                <div class="gold-section-divider"></div>
            </section>
 
@@ -1964,7 +2029,7 @@ html_content = """
             mGl.vertexAttribPointer(maMeta, 2, mGl.FLOAT, false, 24, 16);
 
             mGl.enable(mGl.BLEND);
-            mGl.blendFunc(mGl.SRC_ALPHA, mGl.ONE_MINUS_SRC_ALPHA);
+            mGl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
             mGlState = {
                 M_COLS, M_ROWS, mVertexData,
@@ -2909,7 +2974,7 @@ html_content = """
         // ============================================================
         document.addEventListener('click', function(e) {
             if (!isCurtainOpening) return;
-            if (e.target.closest('.slide-arrow-btn')) return;
+            if (e.target.closest('.slide-arrow-btn') || e.target.closest('.section-scroll-hint')) return;
 
             const target = e.target.closest('.interactive-emoji');
             if (target) {
