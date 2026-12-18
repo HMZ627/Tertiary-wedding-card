@@ -1408,6 +1408,9 @@ html_content = """
                    <div class="looking-forward-name">Amna Amjad</div>
                    <div class="looking-forward-name">Sabahat Farhan</div>
                    <div class="looking-forward-name">Maryam Fatima</div>
+                   <div class="looking-forward-name">Irha</div>
+                   <div class="looking-forward-name">Laiba Shahzad</div>
+                   <div class="looking-forward-name">Fatima Shahzad </div>
                    <div class="looking-forward-name looking-forward-cousins">And all cousins</div>
                </div>
 
